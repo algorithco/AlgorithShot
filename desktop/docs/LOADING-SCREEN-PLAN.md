@@ -1,3 +1,5 @@
+Historical document, written when the product was called AlgorithShot (now Doty).
+
 # Branded startup screen
 
 ## Goal

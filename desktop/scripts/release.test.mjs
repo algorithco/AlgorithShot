@@ -7,7 +7,7 @@ function options() {
   return {
     config: {
       version: "0.2.0",
-      plugins: { updater: { endpoints: ["https://github.com/algorithco/AlgorithShot/releases/latest/download/latest.json"] } },
+      plugins: { updater: { endpoints: ["https://github.com/algorithco/Doty/releases/latest/download/latest.json"] } },
     },
     packageVersion: "0.2.0",
     cargoVersion: "0.2.0",
@@ -22,7 +22,7 @@ test("the official updater and package metadata use the source repository for re
   const release = validateReleaseMetadata({ config, packageVersion: desktopPackage.version, cargoVersion: /^version\s*=\s*"([^"]+)"/m.exec(cargo)?.[1] });
   const sourceRepository = new URL(desktopPackage.repository.url.replace(/^git\+/, "").replace(/\.git$/, "")).pathname.slice(1);
   assert.equal(release.repository, sourceRepository);
-  assert.equal(release.repository, "algorithco/AlgorithShot");
+  assert.equal(release.repository, "algorithco/Doty");
   for (const artifact of Object.values(createPlatformUpdateManifest(validateReleaseMetadata(options()), allPlatforms()).platforms)) {
     assert.ok(artifact.url.startsWith(`https://github.com/${release.repository}/releases/download/`));
   }
@@ -65,24 +65,24 @@ test("the public feed determines which repository owns installer URLs", () => {
   const input = options();
   input.config.plugins.updater.endpoints[0] = "https://example.com/latest.json";
   assert.throws(() => validateRelease(input), /public GitHub/);
-  assert.deepEqual(validateRelease(options()), { version: "0.2.0", tag: "v0.2.0", repository: "algorithco/AlgorithShot" });
+  assert.deepEqual(validateRelease(options()), { version: "0.2.0", tag: "v0.2.0", repository: "algorithco/Doty" });
 });
 
 test("the manifest contains a signature and an exact versioned download URL", () => {
-  const manifest = createUpdateManifest(validateRelease(options()), "AlgorithShot_0.2.0_x64-setup.exe", " signature-content\n");
+  const manifest = createUpdateManifest(validateRelease(options()), "Doty_0.2.0_x64-setup.exe", " signature-content\n");
   assert.equal(manifest.version, "0.2.0");
   assert.deepEqual(manifest.platforms["windows-x86_64"], {
     signature: "signature-content",
-    url: "https://github.com/algorithco/AlgorithShot/releases/download/v0.2.0/AlgorithShot_0.2.0_x64-setup.exe",
+    url: "https://github.com/algorithco/Doty/releases/download/v0.2.0/Doty_0.2.0_x64-setup.exe",
   });
   assert.ok(Number.isFinite(Date.parse(manifest.pub_date)));
 });
 
 test("the manifest refuses missing signatures, other versions and other architectures", () => {
   const release = validateRelease(options());
-  assert.throws(() => createUpdateManifest(release, "AlgorithShot_0.2.0_x64-setup.exe", "\n"), /signature is empty/);
-  assert.throws(() => createUpdateManifest(release, "AlgorithShot_0.1.0_x64-setup.exe", "sig"), /x64 NSIS installer/);
-  assert.throws(() => createUpdateManifest(release, "AlgorithShot_0.2.0_arm64-setup.exe", "sig"), /x64 NSIS installer/);
+  assert.throws(() => createUpdateManifest(release, "Doty_0.2.0_x64-setup.exe", "\n"), /signature is empty/);
+  assert.throws(() => createUpdateManifest(release, "Doty_0.1.0_x64-setup.exe", "sig"), /x64 NSIS installer/);
+  assert.throws(() => createUpdateManifest(release, "Doty_0.2.0_arm64-setup.exe", "sig"), /x64 NSIS installer/);
 });
 
 test("local builds work without private credentials and disable update distribution", () => {
@@ -120,12 +120,12 @@ test("local builds reject a missing public key even if an environment override e
 
 function allPlatforms() {
   return {
-    "windows-x86_64": { name: "AlgorithShot_0.2.0_x64-setup.exe", signature: "windows-signature" },
-    "linux-x86_64": { name: "AlgorithShot_0.2.0_amd64.AppImage", signature: "linux-signature" },
-    "linux-x86_64-deb": { name: "AlgorithShot_0.2.0_amd64.deb", signature: "deb-signature" },
-    "linux-x86_64-rpm": { name: "AlgorithShot-0.2.0-1.x86_64.rpm", signature: "rpm-signature" },
-    "darwin-x86_64": { name: "AlgorithShot_0.2.0_universal.app.tar.gz", signature: "mac-signature" },
-    "darwin-aarch64": { name: "AlgorithShot_0.2.0_universal.app.tar.gz", signature: "mac-signature" },
+    "windows-x86_64": { name: "Doty_0.2.0_x64-setup.exe", signature: "windows-signature" },
+    "linux-x86_64": { name: "Doty_0.2.0_amd64.AppImage", signature: "linux-signature" },
+    "linux-x86_64-deb": { name: "Doty_0.2.0_amd64.deb", signature: "deb-signature" },
+    "linux-x86_64-rpm": { name: "Doty-0.2.0-1.x86_64.rpm", signature: "rpm-signature" },
+    "darwin-x86_64": { name: "Doty_0.2.0_universal.app.tar.gz", signature: "mac-signature" },
+    "darwin-aarch64": { name: "Doty_0.2.0_universal.app.tar.gz", signature: "mac-signature" },
   };
 }
 
@@ -136,7 +136,7 @@ test("build metadata validation needs no private signing material", () => {
 test("a complete update feed supports Windows, Linux and both Mac architectures", () => {
   const manifest = createPlatformUpdateManifest(validateReleaseMetadata(options()), allPlatforms());
   assert.deepEqual(Object.keys(manifest.platforms).sort(), ["darwin-aarch64", "darwin-x86_64", "linux-x86_64", "linux-x86_64-appimage", "linux-x86_64-deb", "linux-x86_64-rpm", "windows-x86_64"]);
-  assert.match(manifest.platforms["linux-x86_64"].url, /AlgorithShot\/releases\/download\/v0\.2\.0\//);
+  assert.match(manifest.platforms["linux-x86_64"].url, /Doty\/releases\/download\/v0\.2\.0\//);
   assert.equal(manifest.platforms["darwin-aarch64"].url, manifest.platforms["darwin-x86_64"].url);
   assert.match(manifest.platforms["linux-x86_64-deb"].url, /\.deb$/);
   assert.match(manifest.platforms["linux-x86_64-rpm"].url, /\.rpm$/);
@@ -151,7 +151,7 @@ test("a release feed cannot omit a supported platform or use an unsigned, wrong-
   const missingDeb = allPlatforms();
   delete missingDeb["linux-x86_64-deb"];
   assert.throws(() => createPlatformUpdateManifest(release, missingDeb), /linux-x86_64-deb/);
-  for (const name of ["../AlgorithShot_0.2.0_x64-setup.exe", "AlgorithShot_0.1.2_x64-setup.exe", "AlgorithShot_0.2.0_universal.dmg"]) {
+  for (const name of ["../Doty_0.2.0_x64-setup.exe", "Doty_0.1.2_x64-setup.exe", "Doty_0.2.0_universal.dmg"]) {
     const artifacts = allPlatforms();
     artifacts["windows-x86_64"].name = name;
     assert.throws(() => createPlatformUpdateManifest(release, artifacts), /windows-x86_64/);

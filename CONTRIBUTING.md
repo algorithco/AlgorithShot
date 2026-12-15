@@ -1,6 +1,6 @@
-# Contributing to AlgorithShot
+# Contributing to Doty
 
-AlgorithShot's desktop app and API are open source under the [MIT License](LICENSE).
+Doty's desktop app and API are open source under the [MIT License](LICENSE).
 Everyone is welcome to report bugs, improve documentation, translate the app,
 write tests or contribute code. Look at the [roadmap](ROADMAP.md) for priorities.
 Report security problems privately as described in [SECURITY.md](SECURITY.md).
@@ -9,7 +9,7 @@ By taking part, you agree to follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Bugs and ideas
 
-- Search the [existing issues](https://github.com/algorithco/AlgorithShot/issues)
+- Search the [existing issues](https://github.com/algorithco/Doty/issues)
   first.
 - Open a new issue with the **Bug report** or **Feature request** form.
 - Include the version (shown in **Settings › About**), your OS and desktop session, your
@@ -44,8 +44,8 @@ macOS capture needs Screen Recording permission, and element snapping needs
 Accessibility permission. See [the desktop guide](desktop/README.md).
 
 ```bash
-git clone https://github.com/algorithco/AlgorithShot.git
-cd AlgorithShot
+git clone https://github.com/algorithco/Doty.git
+cd Doty
 pnpm install --frozen-lockfile
 pnpm desktop:dev       # the Tauri desktop app
 pnpm dev               # desktop pages in a browser, with fake data
@@ -69,7 +69,7 @@ pnpm desktop:build:local --debug
 ```
 
 Outputs are under `desktop/src-tauri/target/local/release/` or `debug/`.
-The executable is `algorithco-shot.exe` on Windows and `algorithco-shot` on
+The executable is `doty.exe` on Windows and `doty` on
 macOS/Linux. Local builds disable updater
 endpoints and signature generation, and use a separate Cargo target directory.
 They do not read the maintainer's local signing key. Run the executable directly;

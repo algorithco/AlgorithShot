@@ -110,7 +110,7 @@ mod installation_tests {
         let install = installation_dir(&executable).unwrap();
         assert_eq!(install, bundle);
         assert!(crate::storage::validate_save_dir(&bundle.join("Contents/Resources/screenshots"), [&install]).is_err());
-        assert!(crate::storage::validate_save_dir(&root.join("Pictures/AlgorithShot"), [&install]).is_ok());
+        assert!(crate::storage::validate_save_dir(&root.join("Pictures/Doty"), [&install]).is_ok());
     }
 
     #[test]
@@ -135,8 +135,8 @@ mod installation_tests {
 
     #[test]
     fn other_installations_protect_the_executable_directory() {
-        let directory = std::path::Path::new("Programs").join("AlgorithShot");
-        assert_eq!(installation_dir(&directory.join("algorithco-shot.exe")), Some(directory));
+        let directory = std::path::Path::new("Programs").join("Doty");
+        assert_eq!(installation_dir(&directory.join("doty.exe")), Some(directory));
     }
 }
 

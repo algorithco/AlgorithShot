@@ -1,4 +1,4 @@
-# AlgorithShot
+# Doty
 
 A screenshot app for Windows, macOS and Linux X11 that captures exactly what you need, finds it again in
 seconds, and helps you share it safely. Free, offline, in English, Uzbek and
@@ -28,8 +28,11 @@ Russian. The plan and the reasons behind it are in [docs/PLAN.md](docs/PLAN.md).
   goes to the Recycle Bin with undo; the clean-up page finds duplicates and
   old or large files.
 
-Nothing is uploaded. Screenshots are saved to your `Pictures/AlgorithShot` folder
-(or `%USERPROFILE%\Pictures\AlgorithShot` when Pictures is in OneDrive).
+Nothing is uploaded. Screenshots are saved to your `Pictures/Doty` folder
+(or `%USERPROFILE%\Pictures\Doty` when Pictures is in OneDrive). Upgrading
+from AlgorithShot keeps using the existing `Pictures/AlgorithShot` folder
+(or `Pictures/Algorithco Shot`) when it is there; folders are never moved
+or merged.
 Saved screenshots stay on disk after uninstalling the app, including when
 the uninstaller's **Remove settings and the library index** option is selected. Untouched originals
 of edited screenshots live in the `.originals` subfolder of that Pictures

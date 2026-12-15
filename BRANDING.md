@@ -1,6 +1,6 @@
 # Names and logos
 
-AlgorithShot is developed by Algorithco and its contributors. The source code,
+Doty is developed by Algorithco and its contributors. The source code,
 including the logo artwork in this repository, is available under the
 [MIT License](LICENSE). These guidelines describe how to identify your work
 without implying endorsement by Algorithco.

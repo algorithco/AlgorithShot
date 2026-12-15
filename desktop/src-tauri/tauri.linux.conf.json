@@ -2,8 +2,21 @@
   "bundle": {
     "targets": ["appimage", "deb", "rpm"],
     "linux": {
-      "deb": { "depends": ["at-spi2-core", "libatspi2.0-0", "libxcb1", "libxrandr2", "libegl1"] },
-      "rpm": { "depends": ["at-spi2-core", "libxcb", "libXrandr", "mesa-libEGL"] }
+      "deb": {
+        "depends": ["at-spi2-core", "libatspi2.0-0", "libxcb1", "libxrandr2", "libegl1"],
+        "conflicts": ["algorith-shot"],
+        "replaces": ["algorith-shot"],
+        "files": {
+          "/usr/bin/algorithco-shot": "linux/algorithshot-compat"
+        }
+      },
+      "rpm": {
+        "depends": ["at-spi2-core", "libxcb", "libXrandr", "mesa-libEGL"],
+        "obsoletes": ["algorith-shot"],
+        "files": {
+          "/usr/bin/algorithco-shot": "linux/algorithshot-compat"
+        }
+      }
     }
   }
 }

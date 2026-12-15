@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- AlgorithShot is now Doty; your screenshots, library and settings are preserved.
+  Existing `Pictures\AlgorithShot` folders keep being used, the Windows installer
+  replaces the previous installation in place, and Linux packages replace the
+  old `algorith-shot` package.
+
 ## 0.3.0
 
 - Record a display or window on Windows at 30 or 60 fps with hardware H.264

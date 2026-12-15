@@ -1,8 +1,8 @@
-# Shot API
+# Doty API
 
-AlgorithShot's authenticated resource server, using Node 24.13+, TypeScript and Fastify. It integrates with the existing Algorithco Account service for web registration/login, verified profiles, Shot Free entitlements and signed offline licenses.
+Doty's authenticated resource server, using Node 24.13+, TypeScript and Fastify. It integrates with the existing Algorithco Account service for web registration/login, verified profiles, Shot Free entitlements and signed offline licenses.
 
-Note: `shot` in this package (the `shot` Account-service product key, the `shot-desktop` client, the `shot:access` scope, and the `service: "shot-api"` responses) is the Algorithco Account product identifier, not the Doty brand name. It is intentionally unchanged by the AlgorithShot → Doty rename.
+Note: `shot` in this package (the `shot` Account-service product key, the `shot-desktop` client, the `shot:access` scope, and the `service: "shot-api"` responses) is the Algorithco Account product identifier, not the Doty brand name. It is intentionally unchanged by the Doty → Doty rename.
 
 The backend implementation is ready for central Account registration and desktop integration. Central Account and desktop code are not changed by this package. Mandatory login for local screenshot commands also requires the native gate described in [NATIVE-INTEGRATION.md](docs/NATIVE-INTEGRATION.md).
 

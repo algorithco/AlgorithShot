@@ -11,7 +11,7 @@ const TITLES: Record<string, string> = {
   Telegram: "Algorithco Team",
   Chrome: "Payme — To'lov tarixi",
   Edge: "Uzum Market",
-  "VS Code": "capture.rs — algorithco-shot",
+  "VS Code": "capture.rs — doty",
   Excel: "Hisobot 2026.xlsx",
   Explorer: "Downloads",
   Figma: "Landing page v3",
@@ -269,7 +269,7 @@ export function installMocks(label: string) {
           monitor: { id: 0, name: "\\\\.\\DISPLAY1", rect: r(0, 0, 1920, 1080), work: r(0, 0, 1920, 1032), scale: 1.5, primary: true },
           windows: [
             { hwnd: 1, rect: r(160, 120, 900, 600), title: "Algorithco Team", app: "Telegram", class: "Qt" },
-            { hwnd: 2, rect: r(980, 300, 760, 520), title: "capture.rs — algorithco-shot", app: "Code", class: "Chrome_WidgetWin_1" },
+            { hwnd: 2, rect: r(980, 300, 760, 520), title: "capture.rs — doty", app: "Code", class: "Chrome_WidgetWin_1" },
             { hwnd: 3, rect: r(0, 1032, 1920, 48), title: "", app: "explorer", class: "Shell_TrayWnd" },
             { hwnd: 4, rect: r(0, 0, 1920, 1080), title: "Program Manager", app: "explorer", class: "Progman" },
           ],

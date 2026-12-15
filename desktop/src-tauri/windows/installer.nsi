@@ -1,4 +1,4 @@
-; AlgorithShot's presentation layer over Tauri's NSIS installer.
+; Doty's presentation layer over Tauri's NSIS installer.
 ; Upstream: tauri-apps/tauri @ c464ef928c35d7eedd64bcd5df16b62b3393b7fa
 ; crates/tauri-bundler/src/bundle/windows/nsis/installer.nsi
 ; Original code: Copyright Tauri Programme within The Commons Conservancy.

@@ -1,6 +1,6 @@
 # Third-party notices
 
-The [MIT License](LICENSE) covers code authored for AlgorithShot. Dependencies
+The [MIT License](LICENSE) covers code authored for Doty. Dependencies
 and adapted upstream code keep their own copyright notices and license terms.
 Changing this project's license does not relicense that material.
 
@@ -31,7 +31,7 @@ See the package manifests for the complete direct dependency lists.
 
 Some Rust dependencies are licensed under MPL-2.0, including components used
 by Tauri's HTML/CSS processing. Their source and license obligations remain
-separate from AlgorithShot's MIT code. Preserve the applicable notices and
+separate from Doty's MIT code. Preserve the applicable notices and
 make the corresponding covered source available when distributing affected
 binaries; review any changes to those dependencies before a release.
 
@@ -60,5 +60,5 @@ license requirements.
 
 Windows OCR, system fonts and UI Automation are provided by Windows. WebView2
 is provided by Microsoft; the installer may download Microsoft's runtime.
-Those components are governed by their suppliers' terms. AlgorithShot's MIT
+Those components are governed by their suppliers' terms. Doty's MIT
 license does not cover Windows or WebView2.

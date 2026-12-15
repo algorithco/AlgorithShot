@@ -11,7 +11,7 @@ Machine-readable kontrakt: [`../integration/algorithco-shot.json`](../integratio
 ```json
 {
   "client_id": "shot-desktop",
-  "client_name": "AlgorithShot Desktop",
+  "client_name": "Doty Desktop",
   "application_type": "native",
   "redirect_uris": ["http://127.0.0.1/callback"],
   "response_types": ["code"],
@@ -45,7 +45,7 @@ Resource `urn:algorithco:platform-api`, access token `aud=algorithco-platform-ap
 
 ## 3. Shot Free product
 
-`apps/api/src/billing/plans.config.ts` ichida `shot` / `AlgorithShot` qo‘shing. `defaultPlan=free`, bitta `free` plan, `interval=none`, `rank=0`, `purchasable=false`, narx va provider price ID `null`, limits `{}`.
+`apps/api/src/billing/plans.config.ts` ichida `shot` / `Doty` qo‘shing. `defaultPlan=free`, bitta `free` plan, `interval=none`, `rank=0`, `purchasable=false`, narx va provider price ID `null`, limits `{}`.
 
 Katalogning `z.enum(["voice", "guard"])` va aniq ikkita product cheklovini Shot’ni qabul qiladigan qilib yangilang. Seed orqali Product/Plan yozuvlari yaratilishini tekshiring. Har verified user uchun Shot Free entitlement hisoblanishi kerak; checkout yoki manual operator grant’i kundalik foydalanish uchun talab qilinmaydi.
 

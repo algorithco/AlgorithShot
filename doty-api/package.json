@@ -6,7 +6,7 @@
   "description": "The independent AlgorithShot HTTP API",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/algorithco/AlgorithShot.git",
+    "url": "git+https://github.com/algorithco/Doty.git",
     "directory": "doty-api"
   },
   "type": "module",

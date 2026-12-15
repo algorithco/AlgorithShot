@@ -263,6 +263,8 @@ mod tests {
             fs::create_dir_all(&root).unwrap();
             let root = fs::canonicalize(root).unwrap();
             let data = root.join("appdata");
+            // LEGACY(rename-to-doty): the fixture default deliberately uses
+            // the pre-rename folder name to exercise legacy persistence.
             let pictures = root.join("Pictures/AlgorithShot");
             Self {
                 paths: Paths {

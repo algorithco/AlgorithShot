@@ -1,4 +1,4 @@
-﻿; Native controls and AlgorithShot's paper/ink/yellow design. Installation,
+﻿; Native controls and Doty's paper/ink/yellow design. Installation,
 ; validation, updates, silent mode and uninstall remain owned by Tauri/NSIS.
 !ifndef DOTY_THEME
 !define DOTY_THEME
