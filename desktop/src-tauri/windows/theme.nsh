@@ -1,7 +1,7 @@
 ﻿; Native controls and AlgorithShot's paper/ink/yellow design. Installation,
 ; validation, updates, silent mode and uninstall remain owned by Tauri/NSIS.
-!ifndef ALGORITHSHOT_THEME
-!define ALGORITHSHOT_THEME
+!ifndef DOTY_THEME
+!define DOTY_THEME
 !addplugindir /x86-unicode "${__FILEDIR__}\..\target\installer-ui\x86"
 !define MUI_BGCOLOR "FFFFFF"
 !define MUI_TEXTCOLOR "171A21"
@@ -14,6 +14,16 @@
 !define MUI_FINISHPAGE_TEXT "$(shotFinishBody)"
 !define MUI_FINISHPAGE_RUN_TEXT "$(shotRun)"
 !define MUI_UNCONFIRMPAGE_TEXT_TOP "$(shotUninstallBody)"
+
+; LEGACY(rename-to-doty): previous-product install detection for the
+; NSIS_HOOK_PREINSTALL / NSIS_HOOK_POSTINSTALL macros below. Remove this
+; whole block (and the two macros) once AlgorithShot installs are gone.
+Var LegacyInstDir
+Var LegacyUninstallString
+Var LegacyRemoved
+Var LegacyTickStart
+Var LegacyTickNow
+Var LegacyHadShortcut
 
 Var ShotInner
 Var ShotEyebrow
@@ -87,6 +97,93 @@ Function ${PREFIX}ShotProgressShow
   !endif
   Call ${PREFIX}ShotThemePage
 FunctionEnd
+!macroend
+
+; LEGACY(rename-to-doty): before installing Doty, remove a previous
+; AlgorithShot installation (detected via its own registry keys, so this
+; also covers interactive manual installs, which the product-name-keyed
+; PageReinstall logic cannot see). The old uninstaller runs synchronously
+; with _?=<old instdir> so it does not relaunch from %TEMP%; we wait for
+; its exe to disappear (max 30 s) and never block the install if it is
+; missing, fails or times out. Only the directory named by the legacy
+; registry key is ever passed to it, and the /UPDATE flag makes it keep
+; screenshots, settings and the library untouched.
+!macro NSIS_HOOK_PREINSTALL
+  StrCpy $LegacyInstDir ""
+  StrCpy $LegacyUninstallString ""
+  StrCpy $LegacyRemoved 0
+  StrCpy $LegacyHadShortcut 0
+  ReadRegStr $LegacyInstDir SHCTX "Software\Algorithco\AlgorithShot" ""
+  ReadRegStr $LegacyUninstallString SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\AlgorithShot" "UninstallString"
+  ${If} $LegacyInstDir != ""
+  ${AndIf} $LegacyUninstallString != ""
+  ${AndIf} ${FileExists} "$LegacyInstDir\algorithco-shot.exe"
+    !insertmacro CheckIfAppIsRunning "$LegacyInstDir\algorithco-shot.exe" "AlgorithShot"
+    DetailPrint "Removing previous AlgorithShot installation..."
+    StrCpy $R1 "$LegacyUninstallString /UPDATE /P _?=$LegacyInstDir"
+    Exec $R1
+    ${GetTickCount} $LegacyTickStart
+    legacy_wait:
+      ${If} ${FileExists} "$LegacyInstDir\algorithco-shot.exe"
+        ${GetTickCount} $LegacyTickNow
+        IntOp $LegacyTickNow $LegacyTickNow - $LegacyTickStart
+        ${If} $LegacyTickNow < 30000
+          Sleep 500
+          Goto legacy_wait
+        ${EndIf}
+        DetailPrint "Previous AlgorithShot uninstaller did not finish in time; continuing anyway."
+      ${Else}
+        StrCpy $LegacyRemoved 1
+        DetailPrint "Previous AlgorithShot installation removed."
+      ${EndIf}
+    ${If} $LegacyRemoved = 1
+      ; Reuse the previous folder unless the user picked a custom location.
+      ${If} $INSTDIR == "$LOCALAPPDATA\${PRODUCTNAME}"
+        StrCpy $INSTDIR $LegacyInstDir
+        SetOutPath $INSTDIR
+      ${EndIf}
+    ${EndIf}
+  ${EndIf}
+!macroend
+
+; LEGACY(rename-to-doty): after installing Doty, remove stale AlgorithShot
+; shortcuts and registry keys (only shortcuts whose target is the legacy
+; exe), drop the legacy autostart Run value (the renamed app re-registers
+; "Doty" at startup when launch-at-login is on), and replace a removed
+; legacy Start-menu shortcut with the Doty one in update/passive modes,
+; where the template deliberately creates none.
+!macro NSIS_HOOK_POSTINSTALL
+  ${If} $LegacyInstDir != ""
+    !insertmacro IsShortcutTarget "$SMPROGRAMS\AlgorithShot.lnk" "$LegacyInstDir\algorithco-shot.exe"
+    Pop $0
+    ${If} $0 = 1
+      StrCpy $LegacyHadShortcut 1
+      !insertmacro UnpinShortcut "$SMPROGRAMS\AlgorithShot.lnk"
+      Delete "$SMPROGRAMS\AlgorithShot.lnk"
+    ${EndIf}
+    !insertmacro IsShortcutTarget "$SMPROGRAMS\Algorithco\AlgorithShot.lnk" "$LegacyInstDir\algorithco-shot.exe"
+    Pop $0
+    ${If} $0 = 1
+      StrCpy $LegacyHadShortcut 1
+      !insertmacro UnpinShortcut "$SMPROGRAMS\Algorithco\AlgorithShot.lnk"
+      Delete "$SMPROGRAMS\Algorithco\AlgorithShot.lnk"
+      RMDir "$SMPROGRAMS\Algorithco"
+    ${EndIf}
+    !insertmacro IsShortcutTarget "$DESKTOP\AlgorithShot.lnk" "$LegacyInstDir\algorithco-shot.exe"
+    Pop $0
+    ${If} $0 = 1
+      !insertmacro UnpinShortcut "$DESKTOP\AlgorithShot.lnk"
+      Delete "$DESKTOP\AlgorithShot.lnk"
+    ${EndIf}
+    DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "AlgorithShot"
+    DeleteRegKey SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\AlgorithShot"
+    DeleteRegKey SHCTX "Software\Algorithco\AlgorithShot"
+    ${If} $LegacyHadShortcut = 1
+    ${AndIfNot} ${FileExists} "$SMPROGRAMS\${PRODUCTNAME}.lnk"
+      CreateShortcut "$SMPROGRAMS\${PRODUCTNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
+      !insertmacro SetLnkAppUserModelId "$SMPROGRAMS\${PRODUCTNAME}.lnk"
+    ${EndIf}
+  ${EndIf}
 !macroend
 
 !macro SHOT_THEME_FUNCTIONS
