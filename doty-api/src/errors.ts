@@ -14,7 +14,7 @@ export class ApiError extends Error {
   }
 }
 
-export const unauthorized = () => new ApiError(401, "unauthorized", "A valid AlgorithShot access token is required.");
+export const unauthorized = () => new ApiError(401, "unauthorized", "A valid Doty access token is required.");
 export const unavailable = () => new ApiError(503, "account_service_unavailable", "The Account service is temporarily unavailable.");
 export const contractError = () => new ApiError(503, "account_contract_mismatch", "The Account integration is not configured correctly.");
 

@@ -2,7 +2,7 @@
 
 Doty's authenticated resource server, using Node 24.13+, TypeScript and Fastify. It integrates with the existing Algorithco Account service for web registration/login, verified profiles, Shot Free entitlements and signed offline licenses.
 
-Note: `shot` in this package (the `shot` Account-service product key, the `shot-desktop` client, the `shot:access` scope, and the `service: "shot-api"` responses) is the Algorithco Account product identifier, not the Doty brand name. It is intentionally unchanged by the Doty → Doty rename.
+Note: `shot` in this package (the `shot` Account-service product key, the `shot-desktop` client, the `shot:access` scope, and the `service: "shot-api"` responses) is the Algorithco Account product identifier, not the Doty brand name. It is intentionally unchanged by the AlgorithShot → Doty rename.
 
 The backend implementation is ready for central Account registration and desktop integration. Central Account and desktop code are not changed by this package. Mandatory login for local screenshot commands also requires the native gate described in [NATIVE-INTEGRATION.md](docs/NATIVE-INTEGRATION.md).
 
@@ -21,10 +21,10 @@ Edit the ignored `.env` for your environment. Existing process environment varia
 Development can start before Account is configured. Public health/config endpoints work; protected endpoints still require genuine signed Shot tokens. There is no mock-login or anonymous bypass in the server. Tests generate independent fixture keys and mock only Account HTTP responses.
 
 ```powershell
-pnpm --dir shot-api typecheck
-pnpm --dir shot-api test
+pnpm --dir doty-api typecheck
+pnpm --dir doty-api test
 pnpm api:build
-pnpm --dir shot-api smoke
+pnpm --dir doty-api smoke
 pnpm api:start
 ```
 
@@ -32,7 +32,7 @@ The optional Redis integration tests use a dedicated test Redis URL:
 
 ```powershell
 $env:TEST_REDIS_URL = 'redis://127.0.0.1:6379'
-pnpm --dir shot-api test:redis
+pnpm --dir doty-api test:redis
 ```
 
 Tests use unique key namespaces and do not flush databases.
@@ -117,9 +117,9 @@ In development open [Swagger UI](http://localhost:3000/docs/). Use **Authorize**
 - [Production operations](docs/OPERATIONS.md): Docker, Redis, TLS/proxy, diagnostics and rollback.
 - [Original product plan and research](docs/PRODUCT-AUTH-PLAN.md): architecture decisions and source evidence.
 
-After configuring Account, run `pnpm --dir shot-api account:check`. It checks discovery, required scopes and both public key sets. Optionally provide `ACCOUNT_CHECK_ACCESS_TOKEN` through the environment to verify a genuine token and entitlement. Tokens/profile data are not printed, and the checker creates no license. Native client registration still requires an interactive login test.
+After configuring Account, run `pnpm --dir doty-api account:check`. It checks discovery, required scopes and both public key sets. Optionally provide `ACCOUNT_CHECK_ACCESS_TOKEN` through the environment to verify a genuine token and entitlement. Tokens/profile data are not printed, and the checker creates no license. Native client registration still requires an interactive login test.
 
-Build the container with `docker build -f doty-api/infra/Dockerfile -t doty-api:local .`, then use `pnpm --dir shot-api smoke:container` for an isolated production-runtime smoke test. It cleans up its own disposable containers and network.
+Build the container with `docker build -f doty-api/infra/Dockerfile -t doty-api:local .`, then use `pnpm --dir doty-api smoke:container` for an isolated production-runtime smoke test. It cleans up its own disposable containers and network.
 
 ## License
 

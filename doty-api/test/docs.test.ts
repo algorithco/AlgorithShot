@@ -21,7 +21,7 @@ test("Swagger UI and its local assets are available", async (t) => {
   const response = await app.inject({ method: "GET", url: "/docs/" });
   assert.equal(response.statusCode, 200);
   assert.match(response.headers["content-type"] ?? "", /text\/html/);
-  assert.match(response.body, /AlgorithShot API/);
+  assert.match(response.body, /Doty API/);
   assert.match(response.body, /swagger-ui-bundle\.js/);
   assert.ok(response.headers["content-security-policy"]);
 
@@ -39,7 +39,7 @@ test("OpenAPI discovers API schemas and uses the current server for Try it out",
   assert.equal(response.statusCode, 200);
   const spec = response.json();
   assert.equal(spec.openapi, "3.0.3");
-  assert.equal(spec.info.title, "AlgorithShot API");
+  assert.equal(spec.info.title, "Doty API");
   assert.equal(spec.servers[0].url, "/");
   assert.deepEqual(Object.keys(spec.paths).sort(), ["/api/v1", "/api/v1/auth/config", "/api/v1/me", "/api/v1/me/access", "/api/v1/me/entitlements", "/api/v1/me/offline-license", "/health", "/ready"]);
   assert.equal(spec.components.securitySchemes.bearerAuth.scheme, "bearer");

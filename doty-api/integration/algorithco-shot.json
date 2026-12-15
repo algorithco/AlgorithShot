@@ -3,13 +3,13 @@
   "description": "Integration handoff; the current Account service does not auto-import this file.",
   "product": {
     "key": "shot",
-    "name": "AlgorithShot",
+    "name": "Doty",
     "defaultPlan": "free",
     "plans": [{ "key": "free", "name": "Free", "interval": "none", "rank": 0, "purchasable": false, "price": { "amountMinor": null, "currency": null, "stripePriceId": null }, "limits": {} }]
   },
   "oidcClient": {
     "client_id": "shot-desktop",
-    "client_name": "AlgorithShot Desktop",
+    "client_name": "Doty Desktop",
     "application_type": "native",
     "redirect_uris": ["http://127.0.0.1/callback"],
     "response_types": ["code"],

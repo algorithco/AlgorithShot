@@ -90,7 +90,7 @@ App Account API’si profil snapshot’i va Account center linklarini beradi. Pr
 ## 6. Qabul tekshiruvi
 
 1. Markaziy client/product/scopes, kalitlar va Shot `.env`ni sozlang.
-2. Repo ildizidan `pnpm --dir shot-api account:check` bajaring. Bu discovery, scope va ikkala public key domenini tekshiradi, loginni chetlab o‘tmaydi.
+2. Repo ildizidan `pnpm --dir doty-api account:check` bajaring. Bu discovery, scope va ikkala public key domenini tekshiradi, loginni chetlab o‘tmaydi.
 3. Native browser login bilan `shot-desktop` registration’i, PKCE, nonce, callback va Approve/Deny’ni alohida tekshiring. Public discovery client ro‘yxatini bermaydi.
 4. Ixtiyoriy `ACCOUNT_CHECK_ACCESS_TOKEN` environment orqali yangi Shot access token bering va `account:check`ni qaytaring: token va entitlement ham tekshiriladi. Tokenni CLI argumenti yoki commit qilingan faylga yozmang. Checker token/profile’ni chiqarmaydi va license yaratmaydi.
 5. App API’da `/me`, `/me/access` va `/me/offline-license` oqimini bajaring. Noto‘g‘ri product, device yoki boshqa user license ololmasligi tekshirilsin.
