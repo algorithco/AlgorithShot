@@ -157,9 +157,32 @@ fn remove_recovered_source(source: &Path) {
 
 /// Runs before watchers and workers start. Preserve legacy originals and
 /// recover any screenshots previously saved inside an app-owned folder.
+/// LEGACY(rename-to-doty): `true` for the pre-rename default folder names
+/// that `state::default_save_dir` still resolves to when they exist.
+fn is_legacy_save_dir(dir: &Path) -> bool {
+    matches!(dir.file_name().and_then(|n| n.to_str()), Some("AlgorithShot" | "Algorithco Shot"))
+}
+
 pub fn prepare(paths: &Paths, settings: &mut Settings, library: &Library) -> Result<()> {
     paths.validate_save_dir(&paths.default_save_dir)?;
     validate_save_dir(&paths.originals, &paths.private_dirs)?;
+
+    // LEGACY(rename-to-doty): on the first run of the renamed app, an
+    // implicit (empty) save folder that resolved to a legacy folder is
+    // persisted as the explicit choice, so the user's screenshots keep
+    // flowing to the same place. Idempotent: only written while the
+    // setting is empty. If the write fails, the in-memory value still
+    // applies this session and existence-based resolution in
+    // `state::default_save_dir` recovers it on the next launch.
+    if settings.save_dir.trim().is_empty() && is_legacy_save_dir(&paths.default_save_dir) {
+        settings.save_dir = paths.default_save_dir.to_string_lossy().into_owned();
+        if let Err(e) = settings.save(&paths.settings) {
+            log::warn!(
+                "could not persist legacy screenshot folder {}: {e:#}; it will be resolved again on the next launch",
+                paths.default_save_dir.display()
+            );
+        }
+    }
 
     if paths.legacy_originals.is_dir() {
         fs::create_dir_all(&paths.originals)?;
@@ -369,6 +392,41 @@ mod tests {
         prepare(paths, &mut Settings::default(), &fresh_library).unwrap();
         assert_eq!(image::open(recovered_path).unwrap().width(), 2);
         assert_eq!(image::open(durable_original).unwrap().height(), 3);
+    }
+
+    #[test]
+    fn legacy_default_folder_is_persisted_once() {
+        let f = Fixture::new();
+        fs::create_dir_all(&f.paths.default_save_dir).unwrap();
+        let library = Library::in_memory();
+        let mut settings = Settings::default();
+        prepare(&f.paths, &mut settings, &library).unwrap();
+        let expected = f.paths.default_save_dir.to_string_lossy().into_owned();
+        assert_eq!(settings.save_dir, expected);
+        assert_eq!(Settings::load(&f.paths.settings).save_dir, expected);
+        // Idempotent: a second run keeps the persisted choice untouched.
+        prepare(&f.paths, &mut settings, &library).unwrap();
+        assert_eq!(settings.save_dir, expected);
+        // An explicit user folder is never overwritten.
+        let other = f.root.join("Pictures/custom");
+        let mut custom = Settings { save_dir: other.to_string_lossy().into_owned(), ..Default::default() };
+        prepare(&f.paths, &mut custom, &library).unwrap();
+        assert_eq!(custom.save_dir, other.to_string_lossy());
+    }
+
+    #[test]
+    fn legacy_folder_survives_a_failed_settings_write() {
+        let mut f = Fixture::new();
+        fs::create_dir_all(&f.paths.default_save_dir).unwrap();
+        // Make the settings path unwritable (it is a directory): prepare must
+        // not fail, and in-memory resolution still points at the legacy folder.
+        let settings_dir = f.root.join("settings-as-dir");
+        fs::create_dir_all(&settings_dir).unwrap();
+        f.paths.settings = settings_dir;
+        let library = Library::in_memory();
+        let mut settings = Settings::default();
+        prepare(&f.paths, &mut settings, &library).unwrap();
+        assert_eq!(settings.save_dir, f.paths.default_save_dir.to_string_lossy());
     }
 
     #[test]

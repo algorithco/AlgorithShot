@@ -27,6 +27,22 @@ pub struct Paths {
     pub private_dirs: Vec<PathBuf>,
 }
 
+/// LEGACY(rename-to-doty): screenshots made before the rename stay where
+/// they are. An existing legacy folder wins over `Doty` even when both
+/// exist; folders are never moved or merged. New installs (no legacy
+/// folder) default to `Pictures\Doty`. `storage::prepare` persists a
+/// legacy choice into settings on first run; until that write succeeds,
+/// this existence-based resolution is the fallback on every launch.
+fn default_save_dir(pictures: &std::path::Path) -> PathBuf {
+    if pictures.join("Algorithco Shot").is_dir() {
+        pictures.join("Algorithco Shot")
+    } else if pictures.join("AlgorithShot").is_dir() {
+        pictures.join("AlgorithShot")
+    } else {
+        pictures.join("Doty")
+    }
+}
+
 impl Paths {
     pub fn resolve(app: &AppHandle) -> tauri::Result<Paths> {
         let p = app.path();
@@ -37,8 +53,7 @@ impl Paths {
         // When Pictures lives in OneDrive, screenshots there would be copied
         // to the cloud. The default stays on this PC instead.
         let pictures = if is_cloud_synced(&pictures) { home.join("Pictures") } else { pictures };
-        // Screenshots made before the rename stay where they are.
-        let default_save_dir = if pictures.join("Algorithco Shot").is_dir() { pictures.join("Algorithco Shot") } else { pictures.join("AlgorithShot") };
+        let default_save_dir = default_save_dir(&pictures);
         let config = p.app_config_dir()?;
         let mut private_dirs = vec![data.clone(), cache.clone(), config.clone(), p.app_local_data_dir()?, std::env::temp_dir()];
         if let Some(install_dir) = installation_dir(&std::env::current_exe()?) {
@@ -96,6 +111,26 @@ mod installation_tests {
         assert_eq!(install, bundle);
         assert!(crate::storage::validate_save_dir(&bundle.join("Contents/Resources/screenshots"), [&install]).is_err());
         assert!(crate::storage::validate_save_dir(&root.join("Pictures/AlgorithShot"), [&install]).is_ok());
+    }
+
+    #[test]
+    fn legacy_screenshot_folder_wins_over_new_default() {
+        let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("target/state-tests")
+            .join(uuid::Uuid::new_v4().to_string());
+        let pictures = base.join("Pictures");
+        std::fs::create_dir_all(&pictures).unwrap();
+        // New install: nothing exists yet, so the new default applies.
+        assert_eq!(default_save_dir(&pictures), pictures.join("Doty"));
+        std::fs::create_dir_all(pictures.join("AlgorithShot")).unwrap();
+        assert_eq!(default_save_dir(&pictures), pictures.join("AlgorithShot"));
+        // A pre-existing Doty folder never overrides the legacy folder:
+        // user files are preserved where they are, never merged.
+        std::fs::create_dir_all(pictures.join("Doty")).unwrap();
+        assert_eq!(default_save_dir(&pictures), pictures.join("AlgorithShot"));
+        std::fs::create_dir_all(pictures.join("Algorithco Shot")).unwrap();
+        assert_eq!(default_save_dir(&pictures), pictures.join("Algorithco Shot"));
+        std::fs::remove_dir_all(&base).unwrap();
     }
 
     #[test]
