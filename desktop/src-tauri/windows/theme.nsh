@@ -122,11 +122,12 @@ FunctionEnd
     DetailPrint "Removing previous AlgorithShot installation..."
     StrCpy $R1 "$LegacyUninstallString /UPDATE /P _?=$LegacyInstDir"
     Exec $R1
-    ${GetTickCount} $LegacyTickStart
+    System::Call 'kernel32::GetTickCount() i.r5'
+    StrCpy $LegacyTickStart $r5
     legacy_wait:
       ${If} ${FileExists} "$LegacyInstDir\algorithco-shot.exe"
-        ${GetTickCount} $LegacyTickNow
-        IntOp $LegacyTickNow $LegacyTickNow - $LegacyTickStart
+        System::Call 'kernel32::GetTickCount() i.r5'
+        IntOp $LegacyTickNow $r5 - $LegacyTickStart
         ${If} $LegacyTickNow < 30000
           Sleep 500
           Goto legacy_wait
