@@ -26,7 +26,7 @@ pub fn ensure_permission(app: &AppHandle) -> Result<()> {
         let _ = sender.send(unsafe { algorithshot_capture_permission(true) });
     })?;
     if receiver.recv_timeout(Duration::from_secs(120)).unwrap_or(false) { return Ok(()); }
-    bail!("Allow Screen Recording for AlgorithShot in System Settings > Privacy & Security, then retry. You may need to quit and reopen the app after granting access.")
+    bail!("Allow Screen Recording for Doty in System Settings > Privacy & Security, then retry. You may need to quit and reopen the app after granting access.")
 }
 
 pub fn capture(display: u32) -> Result<Option<RgbaImage>> {

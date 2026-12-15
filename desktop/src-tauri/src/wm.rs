@@ -27,7 +27,7 @@ pub fn overlay(app: &AppHandle, m: &MonitorInfo) -> Result<WebviewWindow> {
         None => {
             crate::state::state(app).capture.set_window_loaded(&label, false);
             let builder = WebviewWindowBuilder::new(app, &label, WebviewUrl::App("overlay.html".into()))
-                .title("AlgorithShot")
+                .title("Doty")
                 .decorations(false)
                 .transparent(true)
                 .shadow(false)
@@ -106,7 +106,7 @@ pub fn card(app: &AppHandle) -> Result<WebviewWindow> {
     }
     crate::state::state(app).capture.set_window_loaded("card", false);
     let w = WebviewWindowBuilder::new(app, "card", WebviewUrl::App("card.html".into()))
-        .title("AlgorithShot")
+        .title("Doty")
         .decorations(false)
         .transparent(true)
         .shadow(false)
@@ -173,7 +173,7 @@ pub fn show_main(app: &AppHandle, page: Option<&str>) -> Result<()> {
     }
     let url = format!("index.html#{}", page.unwrap_or("library"));
     WebviewWindowBuilder::new(app, "main", WebviewUrl::App(url.into()))
-        .title("AlgorithShot")
+        .title("Doty")
         .background_color(tauri::window::Color(17, 17, 17, 255))
         .inner_size(1180.0, 760.0)
         .min_inner_size(880.0, 560.0)
@@ -205,7 +205,7 @@ pub fn open_editor_with(app: &AppHandle, target: &str, panel: Option<&str>) -> R
         url.push_str(&format!("&panel={panel}"));
     }
     WebviewWindowBuilder::new(app, &label, WebviewUrl::App(url.into()))
-        .title("AlgorithShot — Editor")
+        .title("Doty — Editor")
         .inner_size(w, h)
         .min_inner_size(820.0, 560.0)
         .center()

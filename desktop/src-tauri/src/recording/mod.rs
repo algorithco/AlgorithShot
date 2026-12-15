@@ -137,7 +137,7 @@ impl Session {
         let mut status = self.status.lock();
         while status.phase.active() {
             let Some(remaining) = deadline.checked_duration_since(Instant::now()) else {
-                bail!("The recording is still being saved. Keep AlgorithShot open and try again.");
+                bail!("The recording is still being saved. Keep Doty open and try again.");
             };
             self.finished.wait_for(&mut status, remaining);
         }
@@ -175,7 +175,7 @@ impl RecordingState {
     fn reserve(&self, session: Arc<Session>) -> Result<()> {
         let mut store = self.0.lock();
         if store.shutting_down {
-            bail!("AlgorithShot is closing.");
+            bail!("Doty is closing.");
         }
         if store.update_locked {
             bail!("Wait for the app update to finish before recording.");

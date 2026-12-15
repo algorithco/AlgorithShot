@@ -1,4 +1,4 @@
-// AlgorithShot's NSIS button renderer. These remain standard Win32 Buttons:
+// Doty's NSIS button renderer. These remain standard Win32 Buttons:
 // keyboard navigation, accelerators, UI Automation and click handling stay native.
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -135,7 +135,7 @@ LRESULT CALLBACK CanvasProc(HWND hwnd, UINT message, WPARAM wp, LPARAM lp,
     } else {
       Box(dc, 40, 23, 36, 36, kInk, kInk, 10);
       Mark(dc, 40, 23, 36, kPaper);
-      Text(dc, L"AlgorithShot", 88, 20, 260, 27, gBrand, kInk);
+      Text(dc, L"Doty", 88, 20, 260, 27, gBrand, kInk);
       wchar_t version[80]{};
       GetWindowTextW(hwnd, version, 80);
       Text(dc, version, 88, 47, 260, 20, gSmall, kMuted);

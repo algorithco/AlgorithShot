@@ -1,4 +1,4 @@
-//! AlgorithShot: a screenshot app that captures exactly what you need,
+//! Doty: a screenshot app that captures exactly what you need,
 //! finds it again, and helps you share it safely.
 
 #[cfg_attr(not(target_os = "windows"), path = "platform/app_icons.rs")]

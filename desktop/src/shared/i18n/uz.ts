@@ -3,22 +3,22 @@
 import type { Key } from "./en";
 
 export const uz: Record<Key, string> = {
-  "app.name": "AlgorithShot",
+  "app.name": "Doty",
 
-  "update.available": "AlgorithShot {v} yangi versiyasi chiqdi",
+  "update.available": "Doty {v} yangi versiyasi chiqdi",
   "update.action": "Yangilang",
   "update.restartHint": "Yangilanish o‘rnatiladi va ilova qayta ishga tushadi.",
   "update.keepOpen": "Ilovani ochiq qoldiring. U avtomatik qayta ishga tushadi.",
   "update.downloading": "Yangilanish yuklanmoqda…",
   "update.installing": "Yangilanish tekshirilmoqda va o‘rnatilmoqda…",
-  "update.restarting": "AlgorithShot qayta ishga tushmoqda…",
+  "update.restarting": "Doty qayta ishga tushmoqda…",
   "update.updating": "Yangilanmoqda…",
   "update.failed": "Yangilanishni o‘rnatib bo‘lmadi. Qayta urinib ko‘ring.",
   "update.retry": "Qayta urinish",
   "update.restartFailed": "Yangilanish o‘rnatildi. Yakunlash uchun ilovani qayta ishga tushiring.",
   "update.restart": "Qayta ishga tushirish",
 
-  "startup.loading": "AlgorithShot ishga tushmoqda",
+  "startup.loading": "Doty ishga tushmoqda",
   "startup.desktop": "KOMPYUTER UCHUN",
   "startup.tagline": "Har bir tafsilot. Diqqat markazida.",
   "startup.settings": "Sozlamalaringiz yuklanmoqda…",
@@ -60,7 +60,7 @@ export const uz: Record<Key, string> = {
   "setup.elementsHint": "Ekrandagi alohida tugma, panel yoki xabarni tanlang.",
   "setup.destination": "Tasvirlar saqlanadigan papka",
   "setup.folderHint": "Ilova oʻchirilganda ham tasvirlar saqlanib qolishi uchun oʻzingizga tegishli papkani tanlang.",
-  "setup.defaultFolder": "Rasmlar · AlgorithShot",
+  "setup.defaultFolder": "Rasmlar · Doty",
   "setup.customFolder": "Siz tanlagan papka",
   "setup.choosingFolder": "Tanlanmoqda…",
   "setup.format.png": "Barcha tafsilotlar uchun tavsiya",
@@ -278,7 +278,7 @@ export const uz: Record<Key, string> = {
   "set.version": "Versiya {v}",
   "set.offline": "Toʻliq oflayn ishlaydi. Hech narsa internetga yuklanmaydi va kuzatilmaydi.",
 
-  "wel.title": "AlgorithShot ilovasiga xush kelibsiz",
+  "wel.title": "Doty ilovasiga xush kelibsiz",
   "wel.subtitle": "Kerakli narsani aniq suratga oling, uni soniyalarda toping va xavfsiz ulashing.",
   "wel.step1.title": "Suratga oling",
   "wel.step1.body": "{key} ni bosing. Ekran toʻxtaydi. Hududni belgilang yoki oynani, yoki uning qismini bosing.",

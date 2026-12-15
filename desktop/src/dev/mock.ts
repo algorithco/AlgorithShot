@@ -35,7 +35,7 @@ function makeShots(count: number): Shot[] {
     const [width, height] = sizes[i % sizes.length];
     return {
       id: `mock-${i}`,
-      path: `C:\\Users\\you\\Pictures\\AlgorithShot\\${app} ${stamp}.png`,
+      path: `C:\\Users\\you\\Pictures\\Doty\\${app} ${stamp}.png`,
       name: `${app} ${stamp}.png`,
       created,
       width,
@@ -145,8 +145,8 @@ function handle(cmd: string, args: Record<string, unknown> = {}): unknown {
     case "app_info":
       return {
         version: "0.1.0",
-        saveDir: "C:\\Users\\you\\Pictures\\AlgorithShot",
-        defaultSaveDir: "C:\\Users\\you\\Pictures\\AlgorithShot",
+        saveDir: "C:\\Users\\you\\Pictures\\Doty",
+        defaultSaveDir: "C:\\Users\\you\\Pictures\\Doty",
         saveDirSynced: false,
         printScreenTaken: Object.values(settings.hotkeys).some((key) => key.toLowerCase() === "printscreen"),
         language: "en",
