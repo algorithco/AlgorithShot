@@ -15,7 +15,7 @@ function licenseFiles(directory, depth = 0) {
 
 /** Include upstream text verbatim; never substitute the project's MIT license. */
 export function collectThirdPartyNotices(root, env) {
-  const sections = ["AlgorithShot third-party licenses\n\nThese notices cover installed build and runtime dependencies. Each component retains its own license.\nExact versions are recorded in the source lockfiles.\n"];
+  const sections = ["Doty third-party licenses\n\nThese notices cover installed build and runtime dependencies. Each component retains its own license.\nExact versions are recorded in the source lockfiles.\n"];
   const seen = new Set();
   function include(name, version, license, source, directory, extra = []) {
     const id = `${name}@${version}`;

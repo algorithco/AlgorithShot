@@ -22,7 +22,7 @@ try {
 
   const cli = join(root, "node_modules/@tauri-apps/cli/tauri.js");
   run(process.execPath, [cli, "build", "--no-bundle", ...(debug ? ["--debug"] : []), "--config", JSON.stringify(options.config)]);
-  const executable = join(target, debug ? "debug" : "release", process.platform === "win32" ? "algorithco-shot.exe" : "algorithco-shot");
+  const executable = join(target, debug ? "debug" : "release", process.platform === "win32" ? "doty.exe" : "doty");
   // Verify embedded pages without opening the app or touching the user's library.
   run(executable, ["--verify-assets"]);
   console.log(`Local build ready: ${executable}`);

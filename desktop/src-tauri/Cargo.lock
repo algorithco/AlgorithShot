@@ -18,53 +18,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "algorithco-shot"
-version = "0.3.0"
-dependencies = [
- "anyhow",
- "cc",
- "chrono",
- "clipboard-rs",
- "fast_image_resize",
- "icns",
- "image",
- "image_hasher",
- "log",
- "notify",
- "notify-debouncer-mini",
- "objc2-foundation",
- "oxipng",
- "parking_lot 0.13.0",
- "plist",
- "qrcode",
- "regex",
- "rusqlite",
- "rustface",
- "rxing",
- "serde",
- "serde_json",
- "sys-locale",
- "tauri",
- "tauri-build",
- "tauri-plugin-autostart",
- "tauri-plugin-dialog",
- "tauri-plugin-drag",
- "tauri-plugin-global-shortcut",
- "tauri-plugin-log",
- "tauri-plugin-opener",
- "tauri-plugin-process",
- "tauri-plugin-single-instance",
- "tauri-plugin-updater",
- "trash",
- "uuid",
- "webp",
- "windows 0.62.2",
- "x11rb 0.14.0",
- "xcap",
- "zbus",
-]
-
-[[package]]
 name = "aligned"
 version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1291,6 +1244,53 @@ dependencies = [
  "precomputed-hash",
  "selectors",
  "tendril",
+]
+
+[[package]]
+name = "doty"
+version = "0.3.0"
+dependencies = [
+ "anyhow",
+ "cc",
+ "chrono",
+ "clipboard-rs",
+ "fast_image_resize",
+ "icns",
+ "image",
+ "image_hasher",
+ "log",
+ "notify",
+ "notify-debouncer-mini",
+ "objc2-foundation",
+ "oxipng",
+ "parking_lot 0.13.0",
+ "plist",
+ "qrcode",
+ "regex",
+ "rusqlite",
+ "rustface",
+ "rxing",
+ "serde",
+ "serde_json",
+ "sys-locale",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-autostart",
+ "tauri-plugin-dialog",
+ "tauri-plugin-drag",
+ "tauri-plugin-global-shortcut",
+ "tauri-plugin-log",
+ "tauri-plugin-opener",
+ "tauri-plugin-process",
+ "tauri-plugin-single-instance",
+ "tauri-plugin-updater",
+ "trash",
+ "uuid",
+ "webp",
+ "windows 0.62.2",
+ "x11rb 0.14.0",
+ "xcap",
+ "zbus",
 ]
 
 [[package]]

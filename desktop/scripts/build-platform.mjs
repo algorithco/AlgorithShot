@@ -33,11 +33,11 @@ try {
   };
   const cli = join(root, "node_modules/@tauri-apps/cli/tauri.js");
   const notices = collectThirdPartyNotices(root, env);
-  const override = JSON.stringify({ bundle: { createUpdaterArtifacts: false, resources: { "../.local/third-party-licenses.txt": "licenses/THIRD_PARTY_LICENSES.txt", "../../LICENSE": "licenses/AlgorithShot.txt" } } });
+  const override = JSON.stringify({ bundle: { createUpdaterArtifacts: false, resources: { "../.local/third-party-licenses.txt": "licenses/THIRD_PARTY_LICENSES.txt", "../../LICENSE": "licenses/Doty.txt" } } });
   const targetArgs = target ? ["--target", target] : [];
   run(process.execPath, [cli, "build", "--no-bundle", ...targetArgs, "--config", override]);
   const releaseDir = join(targetDir, ...(target ? [target] : []), "release");
-  const executable = join(releaseDir, process.platform === "win32" ? "algorithco-shot.exe" : "algorithco-shot");
+  const executable = join(releaseDir, process.platform === "win32" ? "doty.exe" : "doty");
   run(executable, ["--verify-assets"]);
   if (process.platform !== "win32") run(executable, ["--verify-platform"]);
   run(process.execPath, [cli, "bundle", ...targetArgs, "--config", override]);
@@ -66,7 +66,7 @@ try {
   if (process.platform === "darwin") {
     const app = `${config.productName}.app`;
     if (!existsSync(join(bundle, "macos", app))) throw new Error("The macOS application bundle is missing.");
-    const bundledExecutable = join(bundle, "macos", app, "Contents/MacOS/algorithco-shot");
+    const bundledExecutable = join(bundle, "macos", app, "Contents/MacOS/doty");
     run("codesign", ["--verify", "--deep", "--strict", join(bundle, "macos", app)]);
     if (target) run("lipo", [bundledExecutable, "-verify_arch", "x86_64", "arm64"]);
     run(bundledExecutable, ["--verify-platform"]);
