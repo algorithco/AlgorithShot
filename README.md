@@ -20,7 +20,7 @@
 <p align="center">
   <a href="https://github.com/algorithco/AlgorithShot/releases/latest"><b>Download</b></a> ·
   <a href="desktop/README.md">Desktop guide</a> ·
-  <a href="shot-api/README.md">API</a> ·
+  <a href="doty-api/README.md">API</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="SECURITY.md">Security</a>
 </p>
@@ -78,7 +78,7 @@ AlgorithShot/
     dev/                Browser fixtures and installer development tools
     scripts/            Signed desktop release tooling
     docs/               Desktop product, setup and update documentation
-  shot-api/             TypeScript + Fastify backend
+  doty-api/             TypeScript + Fastify backend
     src/                Application, configuration and server entry point
     test/               HTTP and configuration tests
   .github/              CI, issue and pull request templates, code owners
@@ -112,7 +112,7 @@ pnpm api:dev           # API on http://127.0.0.1:3000, with watch mode
 ```
 
 Run the desktop and API in separate terminals when both are needed. Individual
-package commands also work inside `desktop/` and `shot-api/`.
+package commands also work inside `desktop/` and `doty-api/`.
 
 The API's [Swagger UI](http://localhost:3000/docs/) lists the endpoints, request
 and response schemas, and lets you send requests with **Try it out**. The
@@ -141,7 +141,7 @@ use the separate [maintainer release process](desktop/docs/UPDATES.md).
 - [Desktop guide](desktop/README.md): features, local storage and the code layout
 - [In-app updates and releases](desktop/docs/UPDATES.md): signing and publishing a version
 - [Product plan](desktop/docs/PLAN.md): what the app is for and why
-- [API guide](shot-api/README.md): endpoints, configuration and language tradeoffs
+- [API guide](doty-api/README.md): endpoints, configuration and language tradeoffs
 - [Roadmap](ROADMAP.md): priorities and ways to help
 - [Third-party notices](THIRD_PARTY_NOTICES.md): dependencies and upstream code
 - [Maintainer guide](docs/MAINTAINING.md): reviews, security and releases

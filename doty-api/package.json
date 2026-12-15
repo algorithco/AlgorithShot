@@ -1,5 +1,5 @@
 {
-  "name": "@algorithco/shot-api",
+  "name": "@algorithco/doty-api",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
@@ -7,7 +7,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/algorithco/AlgorithShot.git",
-    "directory": "shot-api"
+    "directory": "doty-api"
   },
   "type": "module",
   "engines": {

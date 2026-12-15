@@ -17,7 +17,7 @@ Redis tests require `TEST_REDIS_URL`; `pnpm --dir shot-api test:redis` verifies 
 
 ## Production configuration
 
-Copy `.env.example` to the git-ignored `shot-api/.env`, then configure the real canonical Account URLs, production environment and Redis credentials. For production:
+Copy `.env.example` to the git-ignored `doty-api/.env`, then configure the real canonical Account URLs, production environment and Redis credentials. For production:
 
 ```dotenv
 NODE_ENV=production
@@ -47,9 +47,9 @@ Production CORS defaults to empty. Native Rust HTTP requires no CORS permission.
 Build from the **repository root** so the existing frozen workspace lockfile is used:
 
 ```powershell
-docker build -f shot-api/infra/Dockerfile -t algorithshot-api:local .
-docker compose --env-file shot-api/.env -f shot-api/infra/compose.yaml config --quiet
-docker compose --env-file shot-api/.env -f shot-api/infra/compose.yaml up -d --build
+docker build -f doty-api/infra/Dockerfile -t doty-api:local .
+docker compose --env-file doty-api/.env -f doty-api/infra/compose.yaml config --quiet
+docker compose --env-file doty-api/.env -f doty-api/infra/compose.yaml up -d --build
 ```
 
 The Dockerfile-specific allowlist excludes desktop sources, `.git`, local env files, screenshots, node_modules and signing material from the build context. The runtime contains compiled JS and production dependencies, runs as the `node` user, and uses a read-only filesystem/capability restrictions in Compose. Release images should use the tested, immutable image digest in deployment.
@@ -58,7 +58,7 @@ The included Redis has persistence, a required password and no published port. U
 
 The container health check uses `/health`. Route traffic only after `/ready` succeeds. Readiness checks OIDC/license public trust data and the Redis connection; cached public keys remain valid for the bounded cache TTL. It is not a proof that `shot-desktop` is registered: use the Account acceptance procedure as well.
 
-After building `algorithshot-api:local`, run `pnpm --dir shot-api smoke:container`. The smoke command creates a private internal test network and disposable Redis/API containers, verifies non-root/read-only runtime, mandatory auth, omitted development dependencies and safe readiness failure while Account is absent, then removes its test resources. It publishes no ports and does not contact the central Account. Set `SHOT_TEST_IMAGE` to test another local image tag.
+After building `doty-api:local`, run `pnpm --dir shot-api smoke:container`. The smoke command creates a private internal test network and disposable Redis/API containers, verifies non-root/read-only runtime, mandatory auth, omitted development dependencies and safe readiness failure while Account is absent, then removes its test resources. It publishes no ports and does not contact the central Account. Set `SHOT_TEST_IMAGE` to test another local image tag.
 
 ## Central Account setup and smoke
 

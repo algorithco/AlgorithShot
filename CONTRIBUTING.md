@@ -54,11 +54,11 @@ pnpm api:dev           # the API on http://127.0.0.1:3000
 
 In the browser, `pnpm dev` takes these URL options: `?lang=uz`, `?theme=dark`,
 `?setup` (first run) and `?empty` (empty library). See the
-[desktop guide](desktop/README.md) and the [API guide](shot-api/README.md) for
+[desktop guide](desktop/README.md) and the [API guide](doty-api/README.md) for
 more.
 
 The API uses documented defaults without a `.env` file. For custom settings,
-copy `shot-api/.env.example` to `shot-api/.env`; never commit your local `.env`.
+copy `doty-api/.env.example` to `doty-api/.env`; never commit your local `.env`.
 Development and CI need no release secrets or signing keys.
 
 To build a standalone native executable from the repository root:

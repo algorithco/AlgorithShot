@@ -16,7 +16,7 @@ services:
   api:
     build:
       context: ../..
-      dockerfile: shot-api/infra/Dockerfile
+      dockerfile: doty-api/infra/Dockerfile
     restart: unless-stopped
     env_file: ../.env
     environment:

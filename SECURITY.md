@@ -12,7 +12,7 @@ before you report a problem.
 | Latest release | Yes |
 | Older releases | No |
 
-The HTTP API in [`shot-api/`](shot-api/) is not yet a public service. Reports
+The HTTP API in [`doty-api/`](doty-api/) is not yet a public service. Reports
 about it are still welcome.
 
 ## Reporting a vulnerability
@@ -41,7 +41,7 @@ We are especially interested in:
   or delete files outside the screenshot folders;
 - the privacy check missing personal data that it should hide;
 - the installer and uninstaller;
-- the HTTP API in `shot-api/`.
+- the HTTP API in `doty-api/`.
 
 Out of scope:
 

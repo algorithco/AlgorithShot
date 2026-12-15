@@ -2,6 +2,8 @@
 
 AlgorithShot's authenticated resource server, using Node 24.13+, TypeScript and Fastify. It integrates with the existing Algorithco Account service for web registration/login, verified profiles, Shot Free entitlements and signed offline licenses.
 
+Note: `shot` in this package (the `shot` Account-service product key, the `shot-desktop` client, the `shot:access` scope, and the `service: "shot-api"` responses) is the Algorithco Account product identifier, not the Doty brand name. It is intentionally unchanged by the AlgorithShot → Doty rename.
+
 The backend implementation is ready for central Account registration and desktop integration. Central Account and desktop code are not changed by this package. Mandatory login for local screenshot commands also requires the native gate described in [NATIVE-INTEGRATION.md](docs/NATIVE-INTEGRATION.md).
 
 ## Run
@@ -10,7 +12,7 @@ From the repository root:
 
 ```powershell
 pnpm install --frozen-lockfile
-Copy-Item shot-api/.env.example shot-api/.env
+Copy-Item doty-api/.env.example doty-api/.env
 pnpm api:dev
 ```
 
@@ -117,7 +119,7 @@ In development open [Swagger UI](http://localhost:3000/docs/). Use **Authorize**
 
 After configuring Account, run `pnpm --dir shot-api account:check`. It checks discovery, required scopes and both public key sets. Optionally provide `ACCOUNT_CHECK_ACCESS_TOKEN` through the environment to verify a genuine token and entitlement. Tokens/profile data are not printed, and the checker creates no license. Native client registration still requires an interactive login test.
 
-Build the container with `docker build -f shot-api/infra/Dockerfile -t algorithshot-api:local .`, then use `pnpm --dir shot-api smoke:container` for an isolated production-runtime smoke test. It cleans up its own disposable containers and network.
+Build the container with `docker build -f doty-api/infra/Dockerfile -t doty-api:local .`, then use `pnpm --dir shot-api smoke:container` for an isolated production-runtime smoke test. It cleans up its own disposable containers and network.
 
 ## License
 

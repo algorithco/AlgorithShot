@@ -47,7 +47,7 @@ body:
         - Library and search
         - Settings or guided setup
         - Installer or updates
-        - API (shot-api)
+        - API (doty-api)
         - Something else
     validations:
       required: true

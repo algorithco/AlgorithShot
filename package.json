@@ -1,5 +1,5 @@
 {
-  "name": "algorithco-shot",
+  "name": "doty",
   "private": true,
   "license": "MIT",
   "description": "Offline screenshots, OCR search and privacy tools for Windows, macOS and Linux",
@@ -14,13 +14,13 @@
   "scripts": {
     "dev": "pnpm --dir desktop dev",
     "desktop:dev": "pnpm --dir desktop tauri dev",
-    "api:dev": "pnpm --dir shot-api dev",
+    "api:dev": "pnpm --dir doty-api dev",
     "tauri": "pnpm --dir desktop tauri",
     "build": "pnpm -r build",
     "desktop:build": "pnpm --dir desktop build",
     "desktop:build:local": "pnpm --dir desktop build:local",
-    "api:build": "pnpm --dir shot-api build",
-    "api:start": "pnpm --dir shot-api start",
+    "api:build": "pnpm --dir doty-api build",
+    "api:start": "pnpm --dir doty-api start",
     "preview": "pnpm --dir desktop preview",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
