@@ -62,6 +62,8 @@ strip = true
 
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 tauri-plugin-autostart = "2"
+# Direct dependency for the LEGACY(rename-to-doty) autostart migration in lib.rs.
+auto-launch = "0.6"
 tauri-plugin-global-shortcut = "2"
 tauri-plugin-single-instance = "2"
 tauri-plugin-updater = "~2.11.0"

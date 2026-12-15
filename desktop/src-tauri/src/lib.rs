@@ -174,6 +174,30 @@ pub fn run() {
             st.jobs.start(handle.clone());
             tray::build(&handle)?;
             hotkeys::register_all(&handle);
+            // LEGACY(rename-to-doty): if launch-at-login was enabled under
+            // the old product name, remove that entry (removal is by app
+            // name on every OS) and re-register under Doty, so the persisted
+            // setting keeps working without a Settings toggle. Best-effort:
+            // failures are logged, never fatal.
+            if st.settings().launch_at_login {
+                use tauri_plugin_autostart::ManagerExt;
+                let exe = std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_default();
+                let mut legacy = auto_launch::AutoLaunchBuilder::new();
+                legacy.set_app_name("AlgorithShot");
+                legacy.set_app_path(&exe);
+                legacy.set_args(&["--hidden"]);
+                match legacy.build() {
+                    Ok(manager) => {
+                        if let Err(e) = manager.disable() {
+                            log::warn!("could not remove legacy autostart entry: {e}");
+                        }
+                    }
+                    Err(e) => log::warn!("could not build legacy autostart entry: {e}"),
+                }
+                if let Err(e) = handle.autolaunch().enable() {
+                    log::warn!("could not re-register autostart entry for Doty: {e}");
+                }
+            }
             wm::precreate(&handle);
             watcher::restart(&handle);
 

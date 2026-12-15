@@ -1251,6 +1251,7 @@ name = "doty"
 version = "0.3.0"
 dependencies = [
  "anyhow",
+ "auto-launch",
  "cc",
  "chrono",
  "clipboard-rs",
