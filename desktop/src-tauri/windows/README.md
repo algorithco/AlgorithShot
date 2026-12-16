@@ -1,4 +1,4 @@
-# AlgorithShot Windows installer
+# Doty Windows installer
 
 The installer uses a compact white canvas, dark text (`#171a21`), yellow
 (`#ffd300`), Segoe UI and the viewfinder mark. A horizontal brand header and
@@ -21,6 +21,13 @@ groups the optional launch and desktop shortcut checkboxes.
   continues to the finish page; errors keep the details available.
 - Uninstall keeps screenshots. The optional data checkbox clears known settings
   and index files, using the existing `ShotDeleteSettingsAndIndex` macro.
+- LEGACY(rename-to-doty): `theme.nsh` also carries pre-install/post-install
+  hooks that remove a previous AlgorithShot installation (its registry keys
+  are product-name based, so the normal upgrade detection cannot see it):
+  close the running old exe, run its uninstaller with `/UPDATE` and
+  `_?=<old instdir>`, wait for it, reuse its folder, then clean stale
+  shortcuts/autostart/registry keys. Remove the hooks once AlgorithShot
+  installs are gone.
 
 ## Build
 
@@ -53,7 +60,7 @@ saves BMPs plus control text/geometry/font information for welcome, license,
 maintenance, directory, progress, finish, uninstall confirmation and uninstall progress in
 `dev/installer-qa.local/captures/96dpi/`. It fails if a visible label's text is
 clipped. It does not
-install or remove AlgorithShot. Its test-only C++ entry point is excluded from
+install or remove Doty. Its test-only C++ entry point is excluded from
 the production DLL. Only a fixture uninstaller is written inside that ignored
 preview directory. Registry persistence is disabled. Compiler warnings about unused install code are expected
 only in this stripped fixture.

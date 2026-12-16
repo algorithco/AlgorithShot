@@ -56,8 +56,8 @@ export function buildApp(config: ApiConfig = readConfig(), options: { fetcher?: 
     openapi: {
       openapi: "3.0.3",
       info: {
-        title: "AlgorithShot API",
-        description: "Explore and test the AlgorithShot backend endpoints.",
+        title: "Doty API",
+        description: "Explore and test the Doty backend endpoints.",
         version: "0.1.0",
       },
       servers: [{ url: "/", description: "Current API server" }],
@@ -72,7 +72,7 @@ export function buildApp(config: ApiConfig = readConfig(), options: { fetcher?: 
   });
   if (config.docsEnabled) app.register(swaggerUi, {
     routePrefix: "/docs",
-    theme: { title: "AlgorithShot API — Swagger UI" },
+    theme: { title: "Doty API — Swagger UI" },
     staticCSP: true,
     uiConfig: {
       docExpansion: "list",

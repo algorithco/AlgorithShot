@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "AlgorithShot",
+  "productName": "Doty",
   "version": "0.3.0",
   "identifier": "com.algorithco.shot",
   "build": {
@@ -59,9 +59,9 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDNCNjVEMTgyQjJBNzNEMTkKUldRWlBhZXlndEZsTy94eWI1L0t6WG01eGVwNklyQXlPVEdQNURwUTBVcjE4UklNL3pybHZUZ2MK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEUxNkM1MThDNURFMUE5MTEKUldRUnFlRmRqRkZzNGU1VXlPZHFNNGhzVnY3MUtVb1drTGFxMmdvUUMyUm5lcXl3UzRjMEQrSFIK",
       "endpoints": [
-        "https://github.com/algorithco/AlgorithShot/releases/latest/download/latest.json"
+        "https://github.com/algorithco/Doty/releases/latest/download/latest.json"
       ],
       "windows": {
         "installMode": "passive"

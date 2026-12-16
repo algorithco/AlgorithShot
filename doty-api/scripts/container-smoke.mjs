@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 
-const prefix = `shot-api-smoke-${randomUUID().slice(0, 8)}`;
-const image = process.env.SHOT_TEST_IMAGE || "algorithshot-api:local";
+const prefix = `doty-api-smoke-${randomUUID().slice(0, 8)}`;
+const image = process.env.SHOT_TEST_IMAGE || "doty-api:local";
 const resources = [];
 let networkCreated = false;
 
@@ -25,14 +25,14 @@ async function docker(args) {
 }
 
 async function container(args) {
-  const id = await docker(["run", "--rm", "--detach", "--label", `com.algorithco.shot-smoke=${prefix}`, ...args]);
+  const id = await docker(["run", "--rm", "--detach", "--label", `com.algorithco.doty-smoke=${prefix}`, ...args]);
   assert.match(id, /^[a-f0-9]{64}$/);
   resources.push(id);
   return id;
 }
 
 try {
-  await docker(["network", "create", "--internal", "--label", `com.algorithco.shot-smoke=${prefix}`, prefix]);
+  await docker(["network", "create", "--internal", "--label", `com.algorithco.doty-smoke=${prefix}`, prefix]);
   networkCreated = true;
   const redis = await container(["--network", prefix, "--network-alias", "redis", "redis:8.2-alpine", "redis-server", "--appendonly", "no"]);
   let redisReady = false;

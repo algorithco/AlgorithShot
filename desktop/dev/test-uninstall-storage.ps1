@@ -18,6 +18,8 @@ if (-not (Test-Path -LiteralPath $MakeNsis -PathType Leaf)) {
 try {
   New-Item -ItemType Directory -Path $fixtureRoot -Force | Out-Null
   $metadata = @('settings.json', 'settings.json.tmp', 'library.db', 'library.db-wal', 'library.db-shm', 'library.db-journal')
+  # LEGACY(rename-to-doty): Pictures\AlgorithShot is a pre-rename user folder
+  # fixture on purpose — uninstall/cleanup must preserve it byte for byte.
   $userFiles = @(
     'Roaming\com.algorithco.shot\capture.png',
     'Roaming\com.algorithco.shot\originals\original.png',

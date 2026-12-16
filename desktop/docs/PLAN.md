@@ -1,3 +1,5 @@
+Historical document, written when the product was called AlgorithShot (now Doty).
+
 # Algorithco Shot — improved plan
 
 ## Context

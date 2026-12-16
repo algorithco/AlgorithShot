@@ -1,10 +1,10 @@
 [package]
-name = "algorithco-shot"
+name = "doty"
 version = "0.3.0"
 description = "Offline screenshots, OCR search and privacy tools for Windows, macOS and Linux"
 authors = ["Algorithco and contributors"]
 license = "MIT"
-repository = "https://github.com/algorithco/AlgorithShot"
+repository = "https://github.com/algorithco/Doty"
 readme = "../../README.md"
 edition = "2024"
 
@@ -14,7 +14,7 @@ edition = "2024"
 # The `_lib` suffix may seem redundant but it is necessary
 # to make the lib name unique and wouldn't conflict with the bin name.
 # This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
-name = "algorithco_shot_lib"
+name = "doty_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
@@ -62,6 +62,8 @@ strip = true
 
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 tauri-plugin-autostart = "2"
+# Direct dependency for the LEGACY(rename-to-doty) autostart migration in lib.rs.
+auto-launch = "0.6"
 tauri-plugin-global-shortcut = "2"
 tauri-plugin-single-instance = "2"
 tauri-plugin-updater = "~2.11.0"

@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an idea or an improvement for AlgorithShot.
+description: Suggest an idea or an improvement for Doty.
 labels: ["enhancement"]
 body:
   - type: textarea

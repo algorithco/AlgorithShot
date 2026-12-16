@@ -1,0 +1,6 @@
+#!/bin/sh
+# LEGACY(rename-to-doty): compatibility shim installed as
+# /usr/bin/algorithco-shot by the deb/rpm packages so keyboard bindings
+# created before the rename (which invoke `algorithco-shot`) keep working.
+# Remove once pre-rename Linux installs are gone.
+exec doty "$@"

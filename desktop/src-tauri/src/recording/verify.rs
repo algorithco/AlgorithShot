@@ -26,7 +26,7 @@ use anyhow::{Context, Result, anyhow, bail};
 
 use super::windows as backend;
 
-const CLASS_NAME: PCWSTR = w!("AlgorithShotSyntheticRecordingCheck");
+const CLASS_NAME: PCWSTR = w!("DotySyntheticRecordingCheck");
 static PAINT_TICK: AtomicU32 = AtomicU32::new(0);
 
 unsafe extern "system" fn paint_window(
@@ -65,7 +65,7 @@ unsafe extern "system" fn paint_window(
                 SetBkMode(dc, TRANSPARENT);
                 SetTextColor(dc, COLORREF(0x00ff_ffff));
             }
-            let heading: Vec<u16> = "AlgorithShot - synthetic recording check"
+            let heading: Vec<u16> = "Doty - synthetic recording check"
                 .encode_utf16()
                 .collect();
             let label: Vec<u16> = format!("Own test window only | animation frame {tick:05}")
@@ -102,7 +102,7 @@ impl SyntheticWindow {
             CreateWindowExW(
                 WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW,
                 CLASS_NAME,
-                w!("AlgorithShot synthetic recording verification"),
+                w!("Doty synthetic recording verification"),
                 WS_POPUP | WS_VISIBLE,
                 48,
                 48,

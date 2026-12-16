@@ -60,7 +60,8 @@ pub struct Settings {
     pub language: String,
     /// "system", "light" or "dark".
     pub theme: String,
-    /// Empty means `Pictures\AlgorithShot`.
+    /// Empty means `Pictures\Doty`; an existing legacy `Pictures\AlgorithShot`
+    /// folder is kept instead (see `storage::prepare`).
     pub save_dir: String,
     /// Save every capture to the library (needed for search and history).
     pub save_all: bool,

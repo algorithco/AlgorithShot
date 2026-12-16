@@ -44,6 +44,7 @@ try {
     if (!artifacts.has(platform)) throw new Error(`Missing artifact group: ${platform}`);
   }
   if (artifacts.size !== 3) throw new Error("Unexpected platform artifact group.");
+  // The default key file keeps its pre-rename name on the maintainer machine (.local/ is gitignored); TAURI_SIGNING_PRIVATE_KEY_PATH overrides it.
   const privateKey = process.env.TAURI_SIGNING_PRIVATE_KEY_PATH || process.env.TAURI_SIGNING_PRIVATE_KEY || join(root, ".local/updater/algorithshot.key");
   if (!existsSync(privateKey)) throw new Error("Set TAURI_SIGNING_PRIVATE_KEY_PATH to the maintainer's private key file.");
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !["TAURI_SIGNING_PRIVATE_KEY", "TAURI_SIGNING_PRIVATE_KEY_PATH", "TAURI_SIGNING_PRIVATE_KEY_PASSWORD"].includes(key.toUpperCase())));

@@ -1,13 +1,13 @@
-# AlgorithShot: majburiy login va Account integratsiyasi rejasi
+# Doty: majburiy login va Account integratsiyasi rejasi
 
 Sana: 2026-10-29. Holat: Shot API implementatsiya qilingan; markaziy Account sozlash va native desktop integratsiyasi keyingi tashqi bosqich. Amaldagi yo‘riqnomalar: [Account setup](ACCOUNT-SETUP.md), [native integratsiya](NATIVE-INTEGRATION.md), [operations](OPERATIONS.md).
 
-Ushbu ish doirasida faqat `shot-api/` ichidagi fayllar o‘zgartiriladi. Desktop, company web va markaziy Account servisiga tegishli ishlar quyida tashqi integratsiya talablari sifatida ko‘rsatilgan. Kompaniya repolari clone qilinmadi: manbalar authenticated GitHub API orqali o‘qildi. Production servisining ishlashi yoki konfiguratsiyasi shu tekshiruv bilan tasdiqlanmagan.
+Ushbu ish doirasida faqat `doty-api/` ichidagi fayllar o‘zgartiriladi. Desktop, company web va markaziy Account servisiga tegishli ishlar quyida tashqi integratsiya talablari sifatida ko‘rsatilgan. Kompaniya repolari clone qilinmadi: manbalar authenticated GitHub API orqali o‘qildi. Production servisining ishlashi yoki konfiguratsiyasi shu tekshiruv bilan tasdiqlanmagan.
 
 ## 1. Kelishilgan product talablari
 
 - Foydalanuvchi web orqali Algorithco Account ochadi yoki mavjud account bilan kiradi.
-- Rasmiy AlgorithShot ilovasidan foydalanishdan oldin login majburiy.
+- Rasmiy Doty ilovasidan foydalanishdan oldin login majburiy.
 - Birinchi product versiyada foydalanish bepul. Pullik tarif, checkout va subscription sotib olish bu bosqichga kirmaydi.
 - Muvaffaqiyatli logindan keyin cheklangan muddat offline foydalanish mumkin. Birinchi login internet bilan bajariladi.
 - App ichida Account bo‘limi bo‘ladi: profil, tasdiqlangan email holati, Free ruxsat, shu kompyuterdagi login holati, offline muddati, logout va markaziy account boshqaruvi.
@@ -69,7 +69,7 @@ Markaziy servis foydalanuvchi, credential, account session, OIDC grant, entitlem
 
 ```mermaid
 sequenceDiagram
-    participant D as AlgorithShot native app
+    participant D as Doty native app
     participant W as Tashqi browser / company web
     participant A as Algorithco Account
     participant S as Shot API
@@ -136,7 +136,7 @@ Verifier uchun tavsiya: Shot API’da mos `jose` versiyasi orqali protokol kontr
 Account ekrani uchun backend beradigan ma’lumotlar:
 
 - Barqaror user ID, ism, email, tasdiqlangan email holati; ma’lumotning token olingan vaqtdagi snapshot ekani.
-- Product: AlgorithShot, plan: Free, account talab qilinishi va ruxsat etilgan imkoniyatlar.
+- Product: Doty, plan: Free, account talab qilinishi va ruxsat etilgan imkoniyatlar.
 - Shu app login’ining holati va, token bergan bo‘lsa, `grant_id`. Bu umumiy web sessiyasi bilan bir xil emas.
 - Offline ruxsatning tugash vaqti, oxirgi online tekshiruv va yangilash holati.
 - Markaziy Account center’ga ishonchli URL; logout va qayta login bo‘yicha app kontrakti.
@@ -210,7 +210,7 @@ Production ishlar ro‘yxati:
 - Token, refresh, authorization code, cookie, license JWT va shaxsiy ma’lumotlar log/trace/error’dan redact qilinadi.
 - Account upstream so‘rovlari timeout va bounded retry bilan; license POST idempotency/duplicate issuance xatti-harakati alohida belgilanadi.
 - Swagger’da Bearer security scheme, barcha error response’lar va aniq schema; production hujjatlarining ochiqligi deployment konfiguratsiyasi bilan belgilanadi.
-- Container non-root, graceful shutdown, health/readiness, log yig‘ish, monitoring va rollback runbook’i `shot-api/` ichida.
+- Container non-root, graceful shutdown, health/readiness, log yig‘ish, monitoring va rollback runbook’i `doty-api/` ichida.
 - Shot API host, company issuer, account center URL, DNS/TLS va secret delivery production environment’dan beriladi; misol domen avtomatik production qiymati deb olinmaydi.
 
 ## 8. Bajarish bosqichlari va qabul mezonlari
@@ -224,7 +224,7 @@ Production ishlar ro‘yxati:
 | 5. Production | Log redaction, monitoring, timeout, readiness, container va release/runbook | Multi-instance, upstream outage, JWKS rotation va rollback ssenariylari tekshirilgan |
 | 6. End-to-end qabul | `shot-api` ichida integration kontrakt testlari va staging tekshiruv yo‘riqnomasi | Tashqi Account/web/desktop dependency’lari bilan yangi user signup’dan native offline expiry’gacha oqim o‘tadi |
 
-Rejalashtirilgan fayl tuzilishi, faqat `shot-api/` ichida:
+Rejalashtirilgan fayl tuzilishi, faqat `doty-api/` ichida:
 
 ```text
 src/
@@ -238,7 +238,7 @@ docs/          integration, native requirements, deployment va rollout
 infra/         Shot API container/deployment namunalari
 ```
 
-Implementatsiya fayllari `shot-api/` ichida. Foydalanuvchi ruxsati bilan AlgorithShot root `pnpm-lock.yaml` faqat Shot API dependency’lari uchun sinxron yangilandi; desktop va GitHub’dagi markaziy Account kodi bu ishda o‘zgartirilmadi.
+Implementatsiya fayllari `doty-api/` ichida. Foydalanuvchi ruxsati bilan Doty root `pnpm-lock.yaml` faqat Shot API dependency’lari uchun sinxron yangilandi; desktop va GitHub’dagi markaziy Account kodi bu ishda o‘zgartirilmadi.
 
 ### Tashqi integratsiya talablari — bu ishda tahrirlanmaydi
 
@@ -268,9 +268,9 @@ Avval test fixture’lar va fake Account adapter bilan `shot-api` mustaqil ishla
 
 1. Offline ruxsatning aniq muddati va yangilash oralig‘i: hozirgi taklif 7 kun / 24 soat.
 2. Production Shot API URL, canonical issuer va company Account URL; ularning staging variantlari.
-3. Markaziy Account/web/desktop tashqi integratsiya ishlarining egasi va bajarilish ketma-ketligi. Ushbu chatning tahrir scope’i `shot-api/` bilan cheklangan.
+3. Markaziy Account/web/desktop tashqi integratsiya ishlarining egasi va bajarilish ketma-ketligi. Ushbu chatning tahrir scope’i `doty-api/` bilan cheklangan.
 4. Barcha Account amallarini native UI’da bajarish talab qilinadimi? Boshlang‘ich reja app’da Account summary va web’da to‘liq xavfsizlik boshqaruvini beradi; native mutation uchun hozir mavjud bo‘lmagan Bearer/step-up kontrakti kerak.
-5. Dependency scope masalasi hal qilindi: foydalanuvchi AlgorithShot ichidagi zarur lockfile yangilanishiga ruxsat berdi.
+5. Dependency scope masalasi hal qilindi: foydalanuvchi Doty ichidagi zarur lockfile yangilanishiga ruxsat berdi.
 
 ## 11. Tekshirilgan manbalar
 

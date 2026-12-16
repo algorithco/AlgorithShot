@@ -3,22 +3,22 @@
 import type { Key } from "./en";
 
 export const ru: Record<Key, string> = {
-  "app.name": "AlgorithShot",
+  "app.name": "Doty",
 
-  "update.available": "Доступна новая версия AlgorithShot {v}",
+  "update.available": "Доступна новая версия Doty {v}",
   "update.action": "Обновить",
   "update.restartHint": "Обновление установится, и приложение перезапустится.",
   "update.keepOpen": "Оставьте приложение открытым. Оно перезапустится автоматически.",
   "update.downloading": "Загружаем обновление…",
   "update.installing": "Проверяем и устанавливаем обновление…",
-  "update.restarting": "Перезапускаем AlgorithShot…",
+  "update.restarting": "Перезапускаем Doty…",
   "update.updating": "Обновляем…",
   "update.failed": "Не удалось установить обновление. Попробуйте ещё раз.",
   "update.retry": "Повторить",
   "update.restartFailed": "Обновление установлено. Перезапустите приложение для завершения.",
   "update.restart": "Перезапустить",
 
-  "startup.loading": "Запуск AlgorithShot",
+  "startup.loading": "Запуск Doty",
   "startup.desktop": "ДЛЯ КОМПЬЮТЕРА",
   "startup.tagline": "Каждая деталь. В фокусе.",
   "startup.settings": "Загружаем ваши настройки…",
@@ -60,7 +60,7 @@ export const ru: Record<Key, string> = {
   "setup.elementsHint": "Выбирайте отдельные кнопки, панели и сообщения на экране.",
   "setup.destination": "Папка для снимков",
   "setup.folderHint": "Выберите свою папку, чтобы снимки сохранились даже после удаления приложения.",
-  "setup.defaultFolder": "Изображения · AlgorithShot",
+  "setup.defaultFolder": "Изображения · Doty",
   "setup.customFolder": "Выбранная вами папка",
   "setup.choosingFolder": "Выбираем…",
   "setup.format.png": "Рекомендуется для всех деталей",
@@ -278,7 +278,7 @@ export const ru: Record<Key, string> = {
   "set.version": "Версия {v}",
   "set.offline": "Работает полностью офлайн. Ничего не загружается в сеть и не отслеживается.",
 
-  "wel.title": "Добро пожаловать в AlgorithShot",
+  "wel.title": "Добро пожаловать в Doty",
   "wel.subtitle": "Снимайте ровно то, что нужно, находите за секунды и делитесь безопасно.",
   "wel.step1.title": "Снимайте",
   "wel.step1.body": "Нажмите {key}. Экран замрёт. Выделите область или щёлкните по окну или его части.",

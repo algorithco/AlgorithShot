@@ -110,29 +110,29 @@ jobs:
       - name: Verify native macOS OCR, clipboard and face model
         if: matrix.platform == 'macos'
         timeout-minutes: 4
-        run: desktop/src-tauri/target/local/debug/algorithco-shot --verify-platform
+        run: desktop/src-tauri/target/local/debug/doty --verify-platform
       - name: Verify native macOS capture overlay opens and can be reused
         if: matrix.platform == 'macos'
         timeout-minutes: 3
-        run: desktop/src-tauri/target/local/debug/algorithco-shot --verify-overlay
+        run: desktop/src-tauri/target/local/debug/doty --verify-overlay
       - name: Verify native Linux OCR, clipboard, face model and X11 capture
         if: startsWith(matrix.platform, 'linux')
         timeout-minutes: 4
         env:
           WEBKIT_DISABLE_COMPOSITING_MODE: '1'
-        run: xvfb-run -a dbus-run-session -- desktop/src-tauri/target/local/debug/algorithco-shot --verify-platform
+        run: xvfb-run -a dbus-run-session -- desktop/src-tauri/target/local/debug/doty --verify-platform
       - name: Verify native Linux capture overlay opens and can be reused
         if: startsWith(matrix.platform, 'linux')
         timeout-minutes: 3
         env:
           WEBKIT_DISABLE_COMPOSITING_MODE: '1'
-        run: xvfb-run -a dbus-run-session -- desktop/src-tauri/target/local/debug/algorithco-shot --verify-overlay
+        run: xvfb-run -a dbus-run-session -- desktop/src-tauri/target/local/debug/doty --verify-overlay
       - name: Verify native Wayland image review without DISPLAY or XWayland
         if: matrix.platform == 'linux'
         timeout-minutes: 3
         env:
           WEBKIT_DISABLE_COMPOSITING_MODE: '1'
-        run: bash desktop/scripts/verify-wayland.sh desktop/src-tauri/target/local/debug/algorithco-shot --verify-overlay
+        run: bash desktop/scripts/verify-wayland.sh desktop/src-tauri/target/local/debug/doty --verify-overlay
       - name: Check native installer UI
         if: matrix.platform == 'windows'
         run: powershell -NoProfile -File desktop/dev/build-installer-ui.ps1

@@ -39,7 +39,7 @@ pub fn init(app: &AppHandle) -> Result<()> {
         }
     });
     WebviewWindowBuilder::new(app, "ocr", WebviewUrl::App("ocr.html".into()))
-        .title("AlgorithShot OCR").visible(false).focused(false).skip_taskbar(true).build()?;
+        .title("Doty OCR").visible(false).focused(false).skip_taskbar(true).build()?;
     Ok(())
 }
 
@@ -57,7 +57,7 @@ pub fn read(image: &RgbaImage) -> Result<Vec<OcrText>> {
     let service = SERVICE.get().context("The offline OCR service is not initialized")?;
     let mut ready = service.ready.lock();
     if !*ready { service.signal.wait_for(&mut ready, Duration::from_secs(20)); }
-    if !*ready { bail!("The offline OCR service did not start. Restart AlgorithShot and retry."); }
+    if !*ready { bail!("The offline OCR service did not start. Restart Doty and retry."); }
     drop(ready);
 
     let scale = (4096.0 / image.width().max(image.height()) as f64).min(2.0);

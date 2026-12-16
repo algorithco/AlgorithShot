@@ -1,4 +1,4 @@
-# Maintaining AlgorithShot
+# Maintaining Doty
 
 The desktop app and Shot API use the [MIT License](../LICENSE). Contributors
 retain copyright in their work. Review third-party code and contributor
@@ -7,7 +7,7 @@ permissions before incorporating or relicensing it.
 ## Reviews and repository settings
 
 The source, official installer assets and update feed are all published in
-`algorithco/AlgorithShot`. Attach the complete prepared artifact set to its
+`algorithco/Doty`. Attach the complete prepared artifact set to its
 matching tagged release; a source-only release is incomplete.
 
 Protect `main` with these settings:

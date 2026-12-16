@@ -1,0 +1,16 @@
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!LICENSE
+!doty-api/
+!doty-api/package.json
+!doty-api/tsconfig.json
+!doty-api/tsconfig.build.json
+!doty-api/README.md
+!doty-api/src/
+!doty-api/src/**
+!doty-api/docs/
+!doty-api/docs/**
+!doty-api/integration/
+!doty-api/integration/**

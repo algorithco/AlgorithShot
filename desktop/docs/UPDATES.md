@@ -1,12 +1,12 @@
 # Desktop releases and updates
 
 The desktop and API source, official installers and `latest.json` are all
-published in [algorithco/AlgorithShot](https://github.com/algorithco/AlgorithShot),
+published in [algorithco/Doty](https://github.com/algorithco/Doty),
 under MIT. Each tagged release includes the complete installer, signature,
 checksum and license artifact set built from that source commit.
 
 The update feed is:
-`https://github.com/algorithco/AlgorithShot/releases/latest/download/latest.json`.
+`https://github.com/algorithco/Doty/releases/latest/download/latest.json`.
 Keep that URL and the trusted public key for future updates. Versions 0.1.2 and
 0.2.0 embed the retired separate-repository URL, so their users must manually
 install 0.2.1 or newer once. Versions 0.1.0 and 0.1.1 also need a manual upgrade.
@@ -23,7 +23,7 @@ pnpm desktop:build:local --debug
 ```
 
 The executable is in `desktop/src-tauri/target/local/release/` or `debug/`:
-`algorithco-shot.exe` on Windows, `algorithco-shot` on macOS/Linux. Local builds
+`doty.exe` on Windows, `doty` on macOS/Linux. Local builds
 use a separate Cargo target directory, disable updater endpoints and frontend
 update checks, remove inherited signing credentials, and create no installers
 or update feed. The command verifies all embedded pages without opening the app
@@ -78,7 +78,7 @@ tagged source; a workflow infrastructure fix does not require moving its tag.
    download all three artifact groups from that run:
 
    ```bash
-   gh run download <run-id> --repo algorithco/AlgorithShot --dir .local/release-downloads/v0.2.1
+   gh run download <run-id> --repo algorithco/Doty --dir .local/release-downloads/v0.2.1
    ```
 
 4. Set `TAURI_SIGNING_PRIVATE_KEY_PATH` to the maintainer's existing private key
@@ -105,7 +105,7 @@ tagged source; a workflow infrastructure fix does not require moving its tag.
    architectures. Both Mac entries use the universal app archive; Linux selects
    the package type already installed. Debian/RPM updates may request system
    authorization through Polkit or sudo.
-7. Create a draft release with the matching tag in `algorithco/AlgorithShot`.
+7. Create a draft release with the matching tag in `algorithco/Doty`.
    Attach every prepared file, link the source tag, describe the changes and
    list platform requirements. Publish the stable release only when all files
    are present and reviewed. Verify the public download URLs and the update feed
@@ -124,6 +124,13 @@ current page. Downloads and installation begin only after **Update now** is clic
 Failures leave a retry action. The updater verifies the artifact before installing
 it, then restarts the app. Local standalone and development builds make no update
 requests.
+
+LEGACY(rename-to-doty): on macOS the updater installs the new bundle contents
+into the existing `.app` path. An updater-installed `AlgorithShot.app`
+therefore keeps that folder name (contents, display name and the `doty`
+binary inside are Doty), and the automatic restart after updating can fail
+because it relaunches the old binary path — reopen the app manually after
+such an update. A manual DMG install creates a separate `Doty.app`.
 
 Before publishing a change to installation or storage, verify an upgrade from an
 older signed build, interruption and retry, restart, and preserved screenshots,

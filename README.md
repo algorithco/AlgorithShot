@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="desktop/src-tauri/icons/logo.svg" width="112" height="112" alt="AlgorithShot logo">
+  <img src="desktop/src-tauri/icons/logo.svg" width="112" height="112" alt="Doty logo">
 </p>
 
-<h1 align="center">AlgorithShot</h1>
+<h1 align="center">Doty</h1>
 
 <p align="center">
   A screenshot app for Windows, macOS and Linux that captures exactly what you need, finds it again by
@@ -11,16 +11,20 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/algorithco/AlgorithShot/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/algorithco/AlgorithShot?label=release&labelColor=111111&color=ffd300"></a>
-  <a href="https://github.com/algorithco/AlgorithShot/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/algorithco/AlgorithShot/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  Formerly AlgorithShot. Your screenshots, library and settings are preserved.
+</p>
+
+<p align="center">
+  <a href="https://github.com/algorithco/Doty/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/algorithco/Doty?label=release&labelColor=111111&color=ffd300"></a>
+  <a href="https://github.com/algorithco/Doty/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/algorithco/Doty/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <img alt="Platforms: Windows, macOS, Linux X11" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20X11-111111">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111111"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/algorithco/AlgorithShot/releases/latest"><b>Download</b></a> ·
+  <a href="https://github.com/algorithco/Doty/releases/latest"><b>Download</b></a> ·
   <a href="desktop/README.md">Desktop guide</a> ·
-  <a href="shot-api/README.md">API</a> ·
+  <a href="doty-api/README.md">API</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="SECURITY.md">Security</a>
 </p>
@@ -38,14 +42,16 @@
 - **Find it again:** the library searches the text inside screenshots, the app,
   the window title or website, and the date. Latin and Cyrillic both match.
 - **Private by design:** everything works offline, and nothing is uploaded.
-  Screenshots are saved to your `Pictures/AlgorithShot` folder.
+  Screenshots are saved to your `Pictures/Doty` folder. If you already used
+  AlgorithShot, your existing `Pictures/AlgorithShot` folder keeps being used
+  as-is — nothing is moved or merged.
 - **Signed updates:** the app tells you when a new version is out and installs
   it when you click **Update now**.
 
 ## Download
 
 Choose the installer for your platform from the
-[latest release](https://github.com/algorithco/AlgorithShot/releases/latest):
+[latest release](https://github.com/algorithco/Doty/releases/latest):
 
 | Platform | Download | Requirements |
 | --- | --- | --- |
@@ -58,7 +64,7 @@ permission for element selection and browser context. Linux's full feature set
 requires an X11 session; Wayland's window and global shortcut restrictions are
 outside the supported desktop configuration. See the [desktop guide](desktop/README.md).
 
-The [Releases](https://github.com/algorithco/AlgorithShot/releases)
+The [Releases](https://github.com/algorithco/Doty/releases)
 page has notes for every version. This repository contains the desktop app and
 API source, official installers, signatures, checksums and the update feed.
 
@@ -68,17 +74,17 @@ are preserved when installing over an older version.
 
 ## Repository
 
-AlgorithShot contains a native screenshot desktop app and a separate HTTP API.
+Doty contains a native screenshot desktop app and a separate HTTP API.
 
 ```text
-AlgorithShot/
+Doty/
   desktop/              React + TypeScript UI and Tauri/Rust desktop app
     src/                Library, overlay, editor, quick card and pinned shots
     src-tauri/          Platform backends, capture, OCR, SQLite and installers
     dev/                Browser fixtures and installer development tools
     scripts/            Signed desktop release tooling
     docs/               Desktop product, setup and update documentation
-  shot-api/             TypeScript + Fastify backend
+  doty-api/             TypeScript + Fastify backend
     src/                Application, configuration and server entry point
     test/               HTTP and configuration tests
   .github/              CI, issue and pull request templates, code owners
@@ -103,8 +109,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for platform setup and testing details.
 Clone the repository, then run the commands from its root:
 
 ```bash
-git clone https://github.com/algorithco/AlgorithShot.git
-cd AlgorithShot
+git clone https://github.com/algorithco/Doty.git
+cd Doty
 pnpm install --frozen-lockfile
 pnpm desktop:dev       # Tauri desktop app
 pnpm dev               # desktop pages in a browser, with local fake data
@@ -112,7 +118,7 @@ pnpm api:dev           # API on http://127.0.0.1:3000, with watch mode
 ```
 
 Run the desktop and API in separate terminals when both are needed. Individual
-package commands also work inside `desktop/` and `shot-api/`.
+package commands also work inside `desktop/` and `doty-api/`.
 
 The API's [Swagger UI](http://localhost:3000/docs/) lists the endpoints, request
 and response schemas, and lets you send requests with **Try it out**. The
@@ -131,7 +137,7 @@ cargo test --manifest-path desktop/src-tauri/Cargo.toml --lib
 
 `pnpm build` builds the frontend and API. `pnpm desktop:build:local` builds a
 standalone native executable under `desktop/src-tauri/target/local/release/`
-(`algorithco-shot.exe` on Windows, `algorithco-shot` on macOS/Linux).
+(`doty.exe` on Windows, `doty` on macOS/Linux).
 Use `pnpm desktop:build:local --debug` for a faster debug build. Local builds
 disable update checks and create no installer or update feed. Official installers
 use the separate [maintainer release process](desktop/docs/UPDATES.md).
@@ -141,7 +147,7 @@ use the separate [maintainer release process](desktop/docs/UPDATES.md).
 - [Desktop guide](desktop/README.md): features, local storage and the code layout
 - [In-app updates and releases](desktop/docs/UPDATES.md): signing and publishing a version
 - [Product plan](desktop/docs/PLAN.md): what the app is for and why
-- [API guide](shot-api/README.md): endpoints, configuration and language tradeoffs
+- [API guide](doty-api/README.md): endpoints, configuration and language tradeoffs
 - [Roadmap](ROADMAP.md): priorities and ways to help
 - [Third-party notices](THIRD_PARTY_NOTICES.md): dependencies and upstream code
 - [Maintainer guide](docs/MAINTAINING.md): reviews, security and releases
@@ -161,5 +167,5 @@ Do not open public issues for them.
 
 The desktop app and API are available under the [MIT License](LICENSE).
 Dependencies retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-For use of the Algorithco and AlgorithShot names and logos, see
+For use of the Algorithco and Doty names and logos, see
 [BRANDING.md](BRANDING.md).

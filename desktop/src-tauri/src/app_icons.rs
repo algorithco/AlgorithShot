@@ -379,7 +379,7 @@ mod tests {
         }
         assert!(
             cache
-                .load("AlgorithShot nonexistent test app 293847")
+                .load("Doty nonexistent test app 293847")
                 .is_err()
         );
         for name in ["Desktop", "Explorer"] {

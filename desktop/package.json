@@ -1,11 +1,11 @@
 {
-  "name": "@algorithco/shot-desktop",
+  "name": "@algorithco/doty-desktop",
   "private": true,
   "license": "MIT",
   "description": "Offline screenshots, OCR search and privacy tools for Windows, macOS and Linux",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/algorithco/AlgorithShot.git",
+    "url": "git+https://github.com/algorithco/Doty.git",
     "directory": "desktop"
   },
   "version": "0.3.0",

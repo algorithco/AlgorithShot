@@ -25,7 +25,7 @@ chooser. Target options are sent only when the installed portal advertises them.
 Global shortcuts use the GlobalShortcuts portal on Wayland. The desktop may ask
 the user to choose or approve a trigger, and the UI displays the assigned trigger.
 If a desktop does not implement that portal, the capture button still works;
-a custom desktop keyboard shortcut can run `algorithco-shot --capture`.
+a custom desktop keyboard shortcut can run `doty --capture`.
 GNOME, KDE and wlroots sessions must have a compatible Screenshot backend enabled
 by their distribution. Installing the portal frontend alone is insufficient.
 

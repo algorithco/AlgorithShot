@@ -2,9 +2,9 @@
 
 ## Supported versions
 
-Only the latest release of the AlgorithShot desktop app gets security fixes.
+Only the latest release of the Doty desktop app gets security fixes.
 Please check that you are on the
-[latest release](https://github.com/algorithco/AlgorithShot/releases/latest)
+[latest release](https://github.com/algorithco/Doty/releases/latest)
 before you report a problem.
 
 | Version | Supported |
@@ -12,7 +12,7 @@ before you report a problem.
 | Latest release | Yes |
 | Older releases | No |
 
-The HTTP API in [`shot-api/`](shot-api/) is not yet a public service. Reports
+The HTTP API in [`doty-api/`](doty-api/) is not yet a public service. Reports
 about it are still welcome.
 
 ## Reporting a vulnerability
@@ -23,7 +23,7 @@ Instead, email **hello@algorithco.com** with
 
 Please include:
 
-- the AlgorithShot version (shown in **Settings › About**), OS version and desktop session;
+- the Doty version (shown in **Settings › About**), OS version and desktop session;
 - what an attacker could do, and the steps or a proof of concept to reproduce it;
 - logs or screenshots, with your own private data removed.
 
@@ -41,7 +41,7 @@ We are especially interested in:
   or delete files outside the screenshot folders;
 - the privacy check missing personal data that it should hide;
 - the installer and uninstaller;
-- the HTTP API in `shot-api/`.
+- the HTTP API in `doty-api/`.
 
 Out of scope:
 

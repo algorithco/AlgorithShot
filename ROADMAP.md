@@ -1,6 +1,6 @@
 # Roadmap
 
-AlgorithShot focuses on fast, offline screenshot capture, local search and
+Doty focuses on fast, offline screenshot capture, local search and
 safe sharing on Windows, macOS and Linux X11. This is a list of priorities, not release dates.
 Discuss substantial changes in an issue before implementing them.
 

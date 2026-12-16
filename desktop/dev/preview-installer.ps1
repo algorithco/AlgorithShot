@@ -64,7 +64,7 @@ $previewSource = $previewSource -replace '(?ms)^Function \.onInstSuccess\r?\n.*?
 $previewInit = @'
 Function .onInit
   StrCpy $LANGUAGE ${LANG_ENGLISH}
-  StrCpy $INSTDIR "$LOCALAPPDATA\AlgorithShot"
+  StrCpy $INSTDIR "$LOCALAPPDATA\Doty"
 FunctionEnd
 '@
 $previewSource = [regex]::Replace($previewSource, '(?ms)^Function \.onInit\r?\n.*?^FunctionEnd',

@@ -2,22 +2,22 @@
 // compiler checks). `{name}` marks a value filled in at runtime.
 
 export const en = {
-  "app.name": "AlgorithShot",
+  "app.name": "Doty",
 
-  "update.available": "AlgorithShot {v} is available",
+  "update.available": "Doty {v} is available",
   "update.action": "Update now",
   "update.restartHint": "The update will install and restart the app.",
   "update.keepOpen": "Please keep the app open. It will restart automatically.",
   "update.downloading": "Downloading update…",
   "update.installing": "Verifying and installing update…",
-  "update.restarting": "Restarting AlgorithShot…",
+  "update.restarting": "Restarting Doty…",
   "update.updating": "Updating…",
   "update.failed": "Couldn't install the update. Try again.",
   "update.retry": "Try again",
   "update.restartFailed": "Update installed. Restart the app to finish.",
   "update.restart": "Restart now",
 
-  "startup.loading": "Starting AlgorithShot",
+  "startup.loading": "Starting Doty",
   "startup.desktop": "DESKTOP",
   "startup.tagline": "Every detail. In focus.",
   "startup.settings": "Loading your preferences…",
@@ -59,7 +59,7 @@ export const en = {
   "setup.elementsHint": "Pick an individual button, panel, or message on screen.",
   "setup.destination": "Your screenshot folder",
   "setup.folderHint": "Keep captures in your own folder so they stay with you when the app is removed.",
-  "setup.defaultFolder": "Pictures · AlgorithShot",
+  "setup.defaultFolder": "Pictures · Doty",
   "setup.customFolder": "Your selected folder",
   "setup.choosingFolder": "Choosing…",
   "setup.format.png": "Recommended for full detail",
@@ -277,7 +277,7 @@ export const en = {
   "set.version": "Version {v}",
   "set.offline": "Works fully offline. Nothing is uploaded and nothing is tracked.",
 
-  "wel.title": "Welcome to AlgorithShot",
+  "wel.title": "Welcome to Doty",
   "wel.subtitle": "Capture exactly what you need, find it again in seconds, and share it safely.",
   "wel.step1.title": "Capture",
   "wel.step1.body": "Press {key}. The screen freezes. Drag a box, or click a window or a part of it.",

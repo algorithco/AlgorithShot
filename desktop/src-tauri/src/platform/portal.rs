@@ -142,7 +142,9 @@ pub fn register_shortcuts(app: &AppHandle) -> Vec<HotkeyStatus> {
             if let Some((_, connection)) = connection { let _ = connection.close(); }
             if let Err(error) = result {
                 log::warn!("desktop shortcuts: {error:#}");
-                publish_shortcuts(&app, &bindings, &[], Some("Your desktop could not enable this shortcut. Use the screenshot button or configure algorithco-shot --capture in desktop Keyboard Settings."));
+                // LEGACY(rename-to-doty): Linux deb/rpm ship an /usr/bin/algorithco-shot
+                // compatibility wrapper, but new bindings should use doty directly.
+                publish_shortcuts(&app, &bindings, &[], Some("Your desktop could not enable this shortcut. Use the screenshot button or configure doty --capture in desktop Keyboard Settings."));
             }
         }
     });

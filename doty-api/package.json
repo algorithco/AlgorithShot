@@ -1,13 +1,13 @@
 {
-  "name": "@algorithco/shot-api",
+  "name": "@algorithco/doty-api",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "description": "The independent AlgorithShot HTTP API",
+  "description": "The independent Doty HTTP API",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/algorithco/AlgorithShot.git",
-    "directory": "shot-api"
+    "url": "git+https://github.com/algorithco/Doty.git",
+    "directory": "doty-api"
   },
   "type": "module",
   "engines": {

@@ -31,7 +31,7 @@ pub fn set_files(paths: &[&Path]) -> Result<()> {
 }
 
 pub fn verify() -> Result<()> {
-    let text = "AlgorithShot clipboard verification";
+    let text = "Doty clipboard verification";
     set_text(text)?;
     with_clipboard(|c| {
         if c.get_text()? != text { return Err("Native clipboard text did not round-trip".into()); }
@@ -44,7 +44,7 @@ pub fn verify() -> Result<()> {
         if copied != image { return Err("Native clipboard pixels did not round-trip".into()); }
         Ok(())
     })?;
-    let path = std::env::temp_dir().join(format!("AlgorithShot clipboard ёʻ {}.png", uuid::Uuid::new_v4()));
+    let path = std::env::temp_dir().join(format!("Doty clipboard ёʻ {}.png", uuid::Uuid::new_v4()));
     image.save(&path)?;
     let result = (|| -> Result<()> {
         set_files(&[path.as_path()])?;
