@@ -1,11 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 — 2026-12-17
 
 - AlgorithShot is now Doty; your screenshots, library and settings are preserved.
   Existing `Pictures\AlgorithShot` folders keep being used, the Windows installer
   replaces the previous installation in place, and Linux packages replace the
   old `algorith-shot` package.
+- Desktop updater signing key rotated (the previous key is unavailable):
+  install 0.4.0 manually once if you are on 0.3.x; automatic updates resume
+  afterwards.
 
 ## 0.3.0
 
