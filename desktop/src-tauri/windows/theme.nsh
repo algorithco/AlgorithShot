@@ -179,6 +179,9 @@ FunctionEnd
     DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "AlgorithShot"
     DeleteRegKey SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\AlgorithShot"
     DeleteRegKey SHCTX "Software\Algorithco\AlgorithShot"
+    ; Remove the empty default folder created before PREINSTALL switched
+    ; $INSTDIR to the legacy folder (RMDir fails safely when non-empty).
+    RMDir "$LOCALAPPDATA\${PRODUCTNAME}"
     ${If} $LegacyHadShortcut = 1
     ${AndIfNot} ${FileExists} "$SMPROGRAMS\${PRODUCTNAME}.lnk"
       CreateShortcut "$SMPROGRAMS\${PRODUCTNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
